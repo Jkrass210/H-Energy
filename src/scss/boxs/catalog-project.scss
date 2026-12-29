@@ -1,0 +1,107 @@
+.filter-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  background-color: rgba(47, 43, 41, 0.44);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  &.is-open {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+.catalog-project {
+  &__filter-line {
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    @media (max-width: 1020px) {
+      display: none;
+      margin: auto;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      transform: translate(-50%, -50%);
+      z-index: 160;
+      border-radius: 24px;
+      background-color: var(--white);
+      padding: 82px 16px 24px 16px;
+      width: 360px;
+      max-height: 100dvh;
+      max-width: calc(100% - 32px);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &.is-open {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .btn-swiper-choice {
+        padding: 18px 16px;
+        font-size: 16px;
+      }
+    }
+  }
+  &__filter-line-head {
+    display: none;
+    @media (max-width: 1020px) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: calc(100% - 32px);
+      position: absolute;
+      top: 24px;
+      left: 16px;
+      .title {
+        color: var(--black, #141414);
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+      }
+    }
+  }
+  &__filter-line-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  &__filter-line-footer {
+    display: none;
+    @media (max-width: 1020px) {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      position: absolute;
+      bottom: 24px;
+      left: 16px;
+    }
+  }
+  .drop-down-2 {
+    margin-right: 20px;
+    @media (max-width: 1250px) {
+      margin-right: 17px;
+    }
+    @media (max-width: 1020px) {
+      margin-right: 0;
+    }
+  }
+}

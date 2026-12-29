@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточка товара</title>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Regular.woff2" crossorigin fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-SemiBold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Bold.woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/style.css?_v=20261209192852" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261209192852"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261209192852" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261209192852" defer></script>
+  <script src="js/fslightbox.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/main.js?_v=20261209192852"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+
+<body>
+  <header class="header top js-header">
+  <div class="container">
+    <div class="header__line-top">
+      <div class="header__logo">
+        <div class="logo">
+          <a href="/" class="logo__link">
+            <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+          </a>
+        </div>
+      </div>
+
+      <div class="header__contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+        
+        <div class="header__contact-group">
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+              <use href="img/sprite.svg#tg"></use>
+            </svg>
+          </a>
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#mk"></use>
+            </svg>
+          </a>
+          <button class="btn-search-top btn-reset">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#search"></use>
+            </svg>
+          </button>
+          <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+            <span class="text">Связаться с нами</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header__burger">
+        <button class="btn-reset burger js-burger-btn">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none">
+            <use href="img/sprite.svg#burger"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__line-bottom js-burger-menu">
+
+      <button class="btn-reset btn-close js-close-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <use href="img/sprite.svg#close"></use>
+        </svg>
+      </button>
+      
+      <div class="header__search">
+        <div class="search">
+          <form>
+            <div class="search__wrapper">
+              <label class="input-search">
+                <input type="text" placeholder="Поиск">
+              </label>
+              <button class="btn-reset btn-search" type="submit">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <use href="img/sprite.svg#search"></use>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="custom-scroll js-custom-scroll header__scroll" data-custom-scroll-media="(max-width: 1020px)">
+        <div class="custom-scroll__viewport">
+          <div class="header__menu">
+            <nav class="header__nav">
+              <ul class="list-reset list-menu">
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Продукция</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Продукция 1 фуафуаа фаук фафук ыаыака ыукыук</a>
+                      <a href="#" class="drop-down-1__link">Продукция 2</a>
+                      <a href="#" class="drop-down-1__link">Продукция 3</a>
+                      <a href="#" class="drop-down-1__link">Продукция 4</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Сервис</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">О компании</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">О компании 1</a>
+                      <a href="#" class="drop-down-1__link">О компании 2</a>
+                      <a href="#" class="drop-down-1__link">О компании 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Проекты</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Карьера</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Карьера 1</a>
+                      <a href="#" class="drop-down-1__link">Карьера 2</a>
+                      <a href="#" class="drop-down-1__link">Карьера 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Новости</a>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Контакты</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="header__download">
+              <a href="#" download="" class="link-download">
+                <span class="text">Скачать каталог</span>
+                <span class="svg">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <use href="img/sprite.svg#arrowDownWhite"></use>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="custom-scroll__track" aria-hidden="true">
+          <div class="custom-scroll__thumb"></div>
+        </div>
+      </div>
+
+      <div class="header__mobile-contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+
+        <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+          <span class="text">Связаться с нами</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+  <main class="main">
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="#"><span>Главная страница</span></a>
+          <a href="#"><span>Продукция</span></a>
+          <a href="#"><span>Высоковольтные выключатели</span></a>
+          <a href="#"><span>Колонковые элегазовые выключатели 110-220 кВ</span></a>
+          <span>Колонковый элегазовый выключатель 110 кВ типа LTB-110H1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="page-main-title">
+      <div class="container">
+        <h1>Колонковый элегазовый выключатель 110 кВ типа LTB-110H1</h1>
+      </div>
+    </div> -->
+
+    <section class="section card-main">
+      <div class="container">
+        <div class="card-main__content">
+          <div class="card-main__top">
+
+            <div class="card-main-top">
+              <div class="card-main-top__left">
+                <div class="card-main-top__info">
+                  <div class="card-main-top__box-title">
+                    <h1>Колонковый элегазовый выключатель 110 кВ типа LTB-110H1</h1>
+                  </div>
+                  <div class="card-main-top__box-text">
+                    <div class="seo-content">
+                      <p>Портфолио высоковольтных выключателей производства Эйч Энерджи включает в себя баковые элегазовые выключатели серии DTB Баковые выключатели DTB разработаны и испытаны в соответствии с требованиями ГОСТ Р 52565–2006.</p>
+                      <p>Выключатели обладают высокой диэлектрической прочностью, способны отключать токи КЗ в течение очень малого промежутка времени (не более 50 мс), а также коммутировать ёмкостные токи с очень низкой вероятностью повторных пробоев, благодаря оптимизированной конструкции контактов и скорости их движения.</p>
+                    </div>
+                    <a href="#description" class="link-scroll js-link-scroll">Подробнее</a>
+                  </div>
+                  <div class="card-main-top__box-btn">
+                    <button class="btn-reset btn-type-2 js-open-modal" data-modal="submit-request">
+                      <span class="text">Оформить заявку</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-main-top__right">
+                <div class="card-main-top__box-swiper">
+                  <div class="swiper-preview">
+                    <div class="swiper-preview__top">
+                      <div class="swiper-container load swiper-preview-top">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-top">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="swiper-preview__bottom">
+                      <div class="swiper-container load swiper-preview-bottom">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                          <div class="swiper-slide">
+                            <article class="card-slide-item-bottom">
+                              <picture><source data-srcset="img/card-slide-item/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-slide-item/1.jpg" alt="Колонковый элегазовый выключатель 110 кВ типа LTB-110H1"></picture>
+                            </article>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="swiper-group-type-2">
+                        <button class="btn-reset swiper-btn-type-2 --prev">
+                          <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <use href="img/sprite.svg#swiperBtn2Prev"></use>
+                          </svg>
+                        </button>
+                        <button class="btn-reset swiper-btn-type-2 --next">
+                          <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <use href="img/sprite.svg#swiperBtn2Next"></use>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="card-main__bottom">
+            <div class="card-main-bottom">
+              <div class="tab-type-1 js-parameters-tabs">
+                <div class="tab-type-1__wrapper">
+                  <div class="tab-type-1__nav-line js-parameters-tabs-line-btn">
+                    <button class="btn-reset tab-type-1__btn js-parameters-tabs-btn" data-parameters-tabs-id="1">Описание</button>
+                    <button class="btn-reset tab-type-1__btn js-parameters-tabs-btn" data-parameters-tabs-id="2">Характеристики</button>
+                  </div>
+                  <div class="tab-type-1__content js-parameters-tabs-content">
+                    <div class="tab-type-1__content-item" data-parameters-tabs-id="1">
+                      <div class="box-description" id="description">
+                        <div class="box-description__left">
+                          <div class="box-description__title">
+                            <h2>Высоковольтные выключатели DTB</h2>
+                          </div>
+                          <div class="box-description__text">
+                            <div class="seo-content">
+                              <p>Портфолио высоковольтных выключателей производства Эйч Энерджи включает в себя колонковые элегазовые выключатели типа LTB-110H1, предназначенные для использования в сетях 110 кВ. Колонковые выключатели типа LTB-110H1 разработаны и испытаны в соответствии с требованиями ГОСТ Р 52565–2006.</p>
+                              <p>Выключатели обладают высокой диэлектрической прочностью, способны отключать токи КЗ в течение очень малого промежутка времени (не более 50 мс), а также коммутировать ёмкостные токи с очень низкой вероятностью повторных пробоев, благодаря оптимизированной конструкции контактов и скорости их движения.</p>
+                              <p>Конструкция пружинных приводов, применяемых в выключателях типа LTB-110H1, соответствует высоким стандартам надёжности и безопасности и требует минимум технического обслуживания.</p>
+                              <p><b>Основные преимущества выключателей типа LTB-110H1</b></p>
+                              <ul>
+                                <li>Стальные конструкции защищены от коррозии методом горячего цинкования.</li>
+                                <li>Высокая диэлектрическая прочность.</li>
+                                <li>Малые времена отключения.</li>
+                                <li>Двойные уплотнительные кольца, выполнены из синтетической резины, стойкой к элегазу и не подвержены температурным колебаниям.</li>
+                                <li>Устройство сброса давления при внутренних перекрытиях располагается в головной части, что обеспечивает высочайшую надежность и безопасность для персонала.</li>
+                                <li>Коммутация емкостных токов с очень низкой вероятностью повторных пробоев (класс С2).</li>
+                                <li>Температурный диапазон: от -50°С до +50°С.</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="box-description__right">
+                          <article class="card-application">
+                            <p>Области применения</p>
+                            <ul>
+                              <li>Цепи силовых трансформаторов</li>
+                              <li>Цепи линий</li>
+                              <li>Цепи конденсаторных батарей/ФКУ</li>
+                              <li>Цепи шунтирующих реакторов</li>
+                            </ul>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-type-1__content-item" data-parameters-tabs-id="2">
+                      <div class="box-specifications">
+                        <div class="custom-scroll-horizontal js-custom-scroll-horizontal">
+                          <div class="custom-scroll-horizontal__viewport" tabindex="0">
+                            <div class="table-specifications" role="table">
+                              <div class="table-specifications__line head" role="row">
+                                <div class="table-specifications__cell" role="columnheader">Наименование параметра</div>
+                                <div class="table-specifications__cell" role="columnheader">Един. изм.</div>
+                                <div class="table-specifications__cell" role="columnheader">Значение</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Номинальное напряжение</div>
+                                <div class="table-specifications__cell" role="cell">кВ</div>
+                                <div class="table-specifications__cell" role="cell">110</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Наибольшее рабочее напряжение</div>
+                                <div class="table-specifications__cell" role="cell">кВ</div>
+                                <div class="table-specifications__cell" role="cell">126</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Номинальный ток</div>
+                                <div class="table-specifications__cell" role="cell">А</div>
+                                <div class="table-specifications__cell" role="cell">3150</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Номинальный ток отключения</div>
+                                <div class="table-specifications__cell" role="cell">кА</div>
+                                <div class="table-specifications__cell" role="cell">40</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Испытательное напряжение промышленной частоты относительно земли и между контактами, 1 мин.</div>
+                                <div class="table-specifications__cell" role="cell">кВ</div>
+                                <div class="table-specifications__cell" role="cell">230</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Испытательное напряжение грозового импульса относительно земли/между контактами</div>
+                                <div class="table-specifications__cell" role="cell">кВ</div>
+                                <div class="table-specifications__cell" role="cell">450/520</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Удельная длина пути утечки опорных изоляторов на землю</div>
+                                <div class="table-specifications__cell" role="cell">см/кВ</div>
+                                <div class="table-specifications__cell" role="cell">3,1 (фарфор/полимер)</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Ток динамической стойкости</div>
+                                <div class="table-specifications__cell" role="cell">кА</div>
+                                <div class="table-specifications__cell" role="cell">102</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Ток термической стойкости (3сек)</div>
+                                <div class="table-specifications__cell" role="cell">кА</div>
+                                <div class="table-specifications__cell" role="cell">40</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Полное время отключения, не более</div>
+                                <div class="table-specifications__cell" role="cell">мс</div>
+                                <div class="table-specifications__cell" role="cell">≤50</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Диапазон рабочих температур</div>
+                                <div class="table-specifications__cell" role="cell">°С</div>
+                                <div class="table-specifications__cell" role="cell">-50 ÷ +50</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Номинальное абсолютное давление заполнения выключателя (при 20°С)</div>
+                                <div class="table-specifications__cell" role="cell">МПа</div>
+                                <div class="table-specifications__cell" role="cell">0,7</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Управление выключателя</div>
+                                <div class="table-specifications__cell" role="cell">-</div>
+                                <div class="table-specifications__cell" role="cell">трехполюсное/пополюсное</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Допустимый уровень утечки газа в год, не более</div>
+                                <div class="table-specifications__cell" role="cell">%</div>
+                                <div class="table-specifications__cell" role="cell">0,5</div>
+                              </div>
+                              <div class="table-specifications__line" role="row">
+                                <div class="table-specifications__cell" role="cell">Механический ресурс выключателя</div>
+                                <div class="table-specifications__cell" role="cell">цикл ВО</div>
+                                <div class="table-specifications__cell" role="cell">10 000</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                            <div class="custom-scroll-horizontal__thumb"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal submit-request" id="submit-request">
+      <div class="modal__body">
+        <div class="submit-request__window">
+          <button class="submit-request__close modal__close btn-reset js-close-modal" type="button" aria-label="Закрыть">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <use href="img/sprite.svg#closeModal"></use>
+            </svg>
+          </button>
+          <div class="submit-request__left">
+            <div class="submit-request__top">
+              <h2>Оформить заявку</h2>
+            </div>
+            <div class="submit-request__middle">
+              <p>Колонковый элегазовый выключатель 110 кВ типа ВГК-110</p>
+            </div>
+            <div class="submit-request__bottom">
+              <p>
+                Вы можете позвонить нам по телефону
+                <a href="tel:88005001616">8 800 500 16 16</a>
+                или написать нам на почту
+                <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>.
+                Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.
+              </p>
+     
+            </div>
+          </div>
+          <div class="submit-request__right">
+            <div class="form-type-1">
+              <form action="#" class="js-form">
+                <div class="form-type-1__wrapper">
+                  <div class="form-type-1__group-input">
+                    <label class="input-type-1">
+                      <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                      <span class="error-message">Это поле не может быть пустым</span>
+                    </label>
+                    <label class="input-type-1">
+                      <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                      <span class="error-message">Это поле не может быть пустым</span>
+                    </label>
+                  </div>
+                  <div class="form-type-1__group-bth">
+                    <button class="btn-submit btn-reset" type="submit">
+                      <span class="text">Связаться с нами</span>
+                    </button>
+                  </div>
+                  <div class="form-type-1__group-checkbox">
+                    <label class="checkbox-type-1">
+                      <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                      <span class="checkbox-type-1__icon"></span>
+                      <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                    </label>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section documents-links bg-gray p-t-116 b-r-t-24 p-b-136">
+      <div class="container">
+        <div class="documents-links__content">
+          <div class="section-title">
+            <h2>Полезные ссылки и документы</h2>
+          </div>
+          <ul class="list-documents-links list-reset">
+            <li>
+              <a href="#" class="link-document-link">
+                <span class="link-document-link__top">PDF 1,4 Мб</span>
+                <span class="link-document-link__name">Брошюра Элегазовые колонковые выключатели LTB-H1 110-220</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="link-document-link">
+                <span class="link-document-link__top">DOCX 0,2 Мб</span>
+                <span class="link-document-link__name">LTB-110H1 <br>опросный лист</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why p-t-116 l-t-20">
+      <div class="container">
+        <div class="why__content">
+          <div class="section-title">
+            <h2>Почему заказчики выбирают нас?</h2>
+          </div>
+          <ul class="list-why list-reset">
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/1.svg" alt="Высокий уровень номинальных параметров">
+                </div>
+                <div class="card-why__content">
+                  <p>Высокий уровень номинальных параметров</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/2.svg" alt="Минимальная стоимость жизненного цикла">
+                </div>
+                <div class="card-why__content">
+                  <p>Минимальная стоимость жизненного цикла</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/3.svg" alt="Высокие стандарты качества и безопасности">
+                </div>
+                <div class="card-why__content">
+                  <p>Высокие стандарты качества и безопасности</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/4.svg" alt="Передовые сервисные центры">
+                </div>
+                <div class="card-why__content">
+                  <p>Передовые сервисные центры</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects p-t-96 l-t-20">
+      <div class="container">
+        <div class="projects__content">
+          <div class="section-title">
+            <h2>Проекты компании</h2>
+          </div>
+          <div class="projects__swiper-wrappper js-swip-tabs">
+            <div class="projects__line-nav custom-scroll-horizontal js-custom-scroll-horizontal">
+              <div class="custom-scroll-horizontal__viewport">
+                <div class="projects__line-nav-list js-swip-line-nav">
+                  <button class="btn-reset btn-swiper-choice js-swip-choice is-active" param-slide="all" type="button" aria-pressed="true">
+                    <span class="text">Все проекты</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="1" type="button">
+                    <span class="text">Логистика</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="2" type="button">
+                    <span class="text">Передача и распределение энергии</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="5" type="button">
+                    <span class="text">Производство полимеров</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="15" type="button">
+                    <span class="text">Производство полимеров</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="10" type="button">
+                    <span class="text">Угольная промышленность</span>
+                  </button>
+                </div>
+              </div>
+              <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                <div class="custom-scroll-horizontal__thumb"></div>
+              </div>
+            </div>
+            <div class="projects__boxs-swipers js-swip-boxs-swipers">
+              <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Горняк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/2.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="2">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="5">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="15">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="10">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="2">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Горняк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/2.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="5">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="15">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="10">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все проекты</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feedback">
+      <div class="container">
+        <div class="feedback__content">
+    
+          <article class="card-feedback">
+            <div class="card-feedback__left">
+              <div class="section-title">
+                <h2>Есть вопросы? <br> Задайте их прямо сейчас!</h2>
+                <p>Вы можете позвонить нам по телефону <a href="tel:88005001616">8 800 500 16 16</a> или написать нам на почту <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>. Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.</p>
+              </div>
+            </div>
+            <div class="card-feedback__right">
+              <div class="form-type-1">
+                <form action="#" class="js-form">
+                  <div class="form-type-1__wrapper">
+                    <div class="form-type-1__group-input">
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required required-mail" type="text" placeholder="Эл. адрес">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="textarea-type-1">
+                        <textarea class="textarea-type-1__text" maxlength="2000" placeholder="Ваш вопрос"></textarea>
+                      </label>
+                    </div>
+                    <div class="form-type-1__group-file">
+                      <div class="input-type-file">
+                        <label class="input-type-file__label">
+                          <input class="js-file js-file-doc js-file-one" type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png">
+                          <span class="text">Загрузить файл</span>
+                          <span class="svg">
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                              <use href="img/sprite.svg#arrowFile"></use>
+                            </svg>
+                          </span>
+                        </label>
+                        <p class="input-type-file__desc">Допустимые форматы: doc, docx, xlsx <br> Допустимый размер: не более 5 MB</p>
+                      </div>
+                    </div>
+                    <div class="form-type-1__group-bth">
+                      <button class="btn-submit btn-reset" type="submit">
+                        <span class="text">Связаться с нами</span>
+                      </button>
+                    </div>
+                    <div class="form-type-1__group-checkbox">
+                      <label class="checkbox-type-1">
+                        <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                        <span class="checkbox-type-1__icon"></span>
+                        <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                      </label>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>
+    
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__logo">
+          <div class="logo">
+            <a href="/" class="logo__link">
+              <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__menu">
+          <nav class="footer__nav">
+            <ul class="list-reset list-foot-menu">
+              <li>
+                <a href="#" class="link-foot-menu">Продукция</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Сервис</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">О компании</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Проекты</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Карьера</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Новости</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Контакты</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__contacts">
+          <div class="footer__contacts-head">
+            <div class="box-info">
+              <span class="text">Главный офис</span>
+              <span class="desc">117335, г. Москва, Нахимовский проспект, д. 58</span>
+            </div>
+            <a href="#" class="link-map">Показать на карте</a>
+          </div>
+
+          <div class="footer__info-group">
+            <div class="box-info phone">
+              <span class="text">Телефон</span>
+              <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+            </div>
+            <div class="box-info mail">
+              <span class="text">Эл. адрес</span>
+              <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+            </div>
+          </div>
+
+          <div class="footer__contact-group">
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+                <use href="img/sprite.svg#tg"></use>
+              </svg>
+            </a>
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <use href="img/sprite.svg#mk"></use>
+              </svg>
+            </a>
+            <button class="btn-type-1 btn-reset" type="button">
+              <span class="text">Связаться с нами</span>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-left">
+        <p>© 2026</p>
+        <p>Все права защищены</p>
+        <a href="#" class="link-foot-bottom">Политика в области обработки персональных данных</a>
+      </div>
+      <div class="footer__bottom-right">
+        <a href="https://x2digital.ru/" class="link-x2digital">
+          <img class="Load" img-lazy data-src="img/link-x2digital/x2_digital.svg" alt="x2digital" >
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal contact-us" id="contact-us">
+  <div class="modal__body">
+    <div class="contact-us__window">
+      <button class="contact-us__close modal__close btn-reset js-close-modal" type="button" aria-label="Закрыть">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <use href="img/sprite.svg#closeModal"></use>
+        </svg>
+      </button>
+      <div class="contact-us__top">
+        <div class="contact-us__title">
+          <h2>Связаться с нами</h2>
+        </div>
+        <div class="contact-us__desc">
+          <p>
+            Вы можете позвонить нам по телефону
+            <a href="tel:88005001616">8 800 500 16 16</a>
+            или написать нам на почту
+            <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>.
+            Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.
+          </p>
+        </div>
+      </div>
+      <div class="contact-us__bottom">
+        <div class="form-type-1">
+          <form action="#" class="js-form">
+            <div class="form-type-1__wrapper">
+              <div class="form-type-1__group-input">
+                <label class="input-type-1">
+                  <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+                <label class="input-type-1">
+                  <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+              </div>
+              <div class="form-type-1__group-bth">
+                <button class="btn-submit btn-reset" type="submit">
+                  <span class="text">Связаться с нами</span>
+                </button>
+              </div>
+              <div class="form-type-1__group-checkbox">
+                <label class="checkbox-type-1">
+                  <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                  <span class="checkbox-type-1__icon"></span>
+                  <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

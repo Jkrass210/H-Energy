@@ -1,0 +1,79 @@
+.card-feedback {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 76px;
+  width: 100%;
+  padding: 52px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--gray-50);
+
+  @media (max-width: 1250px) {
+    gap: 20px;
+    padding: 36px;
+  }
+
+  @media (max-width: 1020px) {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  &__left {
+    position: relative;
+    flex: 620 1 0;
+    min-width: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      bottom: -52px;
+      left: -16px;
+      width: 562px;
+      height: 578px;
+      background-image: url("../img/feedback/bg.svg");
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1250px) {
+      flex: 1 1 0;
+
+      &::before {
+        bottom: -36px;
+        left: -16px;
+        width: 520px;
+        height: 492px;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      flex: none;
+      width: 100%;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &__right {
+    position: relative;
+    z-index: 1;
+    flex: 568 1 0;
+    min-width: 0;
+
+    @media (max-width: 1250px) {
+      flex: 1 1 0;
+    }
+
+    @media (max-width: 1020px) {
+      flex: none;
+      width: 100%;
+    }
+  }
+}

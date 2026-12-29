@@ -1,0 +1,89 @@
+.menu-product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--gray-50);
+
+  @media (max-width: 1250px) {
+    padding: 16px;
+  }
+
+  @media (max-width: 1020px) {
+    padding: 24px;
+  }
+
+  &__item {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 12px;
+    border-radius: 16px;
+    color: var(--black);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    @media (max-width: 1250px) {
+      padding: 8px;
+    }
+
+    @media (max-width: 1020px) {
+      padding: 16px;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    &.active {
+      background-color: var(--green);
+      color: var(--white);
+    }
+
+    @media (min-width: 1021px) {
+      &:hover:not(.active),
+      &:focus-visible:not(.active) {
+        background-color: var(--gray-80);
+      }
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+    padding: 10px 28px;
+    border-radius: 100px;
+    background-color: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 20px;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:active,
+    &:focus-visible {
+      background-color: #1ff385;
+    }
+  }
+
+  // Нижний из трёх видимых пунктов затухает, пока список свёрнут
+  @media (max-width: 1020px) {
+    &.is-collapsed > &__item:nth-child(3) {
+      -webkit-mask-image: linear-gradient(180deg, #00000045 28%, transparent 100%);
+      mask-image: linear-gradient(180deg, #00000045 28%, transparent 100%);
+    }
+  }
+}

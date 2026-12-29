@@ -1,0 +1,85 @@
+/* Стили для модалки */
+.modal {
+  display: none; /* Скрыта по умолчанию */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(47, 43, 41, 0.44); /* Прозрачный фон */
+  backdrop-filter: blur(7px); /* Добавляем немного блура на фон */
+  -webkit-backdrop-filter: blur(7px); /* Поддержка для Safari */
+  z-index: 9999;
+  justify-content: center;
+  overflow: auto;
+  overscroll-behavior: none;
+  padding: 60px 16px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  @media (max-width: 1000px) {
+    padding: 30px 16px;
+  }
+  @media (max-width: 550px) {
+    padding: 20px 10px;
+  }
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &__body {
+    position: relative;
+    max-width: 100%;
+    margin: auto 0;
+  }
+}
+
+.modal-open {
+  overflow: hidden;
+}
+
+body.modal-open {
+  padding-right: var(--scrollbar-width);
+
+  .header,
+  .cookie {
+    padding-right: var(--scrollbar-width);
+  }
+
+  @media (min-width: 992px) {
+    .header__group-funct {
+      right: max(
+        calc(28px + var(--scrollbar-width)),
+        calc((100% - var(--scrollbar-width) - 1872px) / 2 + 28px + var(--scrollbar-width))
+      );
+    }
+
+    .for-like-signal {
+      right: max(
+        calc(68px + var(--scrollbar-width)),
+        calc((100% - var(--scrollbar-width) - 1872px) / 2 + 68px + var(--scrollbar-width))
+      );
+    }
+
+    .for-basket-signal {
+      right: max(
+        calc(25px + var(--scrollbar-width)),
+        calc((100% - var(--scrollbar-width) - 1872px) / 2 + 28px + var(--scrollbar-width))
+      );
+    }
+  }
+}
+
+/* Анимация для появления модалки */
+.modal.show {
+  display: flex;
+  padding-right: calc(16px + var(--scrollbar-width));
+  animation: fadeIn 0.3s ease-out;
+
+  @media (max-width: 550px) {
+    padding-right: calc(10px + var(--scrollbar-width));
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

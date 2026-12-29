@@ -1,0 +1,32 @@
+.card-slide-item-top {
+  width: 100%;
+  height: 472px;
+  background-color: var(--white, #FFF);
+  @media (max-width: 1250px) {
+    height: 430px;
+  }
+  @media (max-width: 1000px) {
+    height: 380px;
+  }
+  @media (max-width: 650px) {
+    height: 260px;
+  }
+  img {
+    width: 100%;
+    min-height: 472px;
+    max-height: 472px;
+    object-fit: contain;
+    @media (max-width: 1250px) {
+      min-height: 430px;
+      max-height: 430px;
+    }
+    @media (max-width: 1000px) {
+      min-height: 380px;
+      max-height: 380px;
+    }
+    @media (max-width: 650px) {
+      min-height: 260px;
+      max-height: 260px;
+    }
+  }
+}

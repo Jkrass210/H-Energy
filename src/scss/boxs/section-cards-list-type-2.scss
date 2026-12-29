@@ -1,0 +1,17 @@
+.section-cards-list-type-2 {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 24px;
+    @media (max-width: 1250px) {
+      gap: 32px 16px;
+    }
+    @media (max-width: 1020px) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      width: 450px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  }
+}

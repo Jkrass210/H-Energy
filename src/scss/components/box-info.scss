@@ -1,0 +1,11 @@
+.box-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .text {
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--gray-text);
+  }
+}

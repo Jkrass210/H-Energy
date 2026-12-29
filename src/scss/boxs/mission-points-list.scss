@@ -1,0 +1,38 @@
+.mission-points-list {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    @media (max-width: 1250px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1020px) {
+      width: calc(100% + 48px);
+      margin: 0 -24px;
+      padding: 0 24px;
+      overflow-x: scroll;
+      display: flex;
+      gap: 10px;
+      scroll-snap-type: x mandatory;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      & > li {
+        scroll-snap-align: center;
+        width: 350px;
+        flex-shrink: 0;
+      }
+    }
+    @media (max-width: 1000px) {
+      width: calc(100% + 32px);
+      margin: 0 -16px;
+      padding: 0 16px;
+      & > li {
+        width: 312px;
+      }
+    }
+  }
+}

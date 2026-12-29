@@ -1,0 +1,39 @@
+.documents-links {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .section-title {
+    margin-bottom: 0;
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.2;
+    }
+  }
+
+  @media (max-width: 1250px) {
+    .section-title h2 {
+      line-height: 1.25;
+    }
+  }
+
+  @media (max-width: 1250px) {
+    &__content {
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    &__content {
+      gap: 24px;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      line-height: normal;
+    }
+  }
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Новости"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="#"><span>Главная страница</span></a>
+          <span>Новости</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-main-title">
+      <div class="container">
+        <h1>Новости</h1>
+      </div>
+    </div>
+
+    <section class="section news-page">
+      <div class="container">
+        <div class="news-page__content">
+          <div class="news-page__filter-line">
+            <div class="news-page__filter-group">
+              <div class="drop-down-2">
+                <button class="drop-down-2__btn btn-reset">
+                  <span class="text">Год</span>
+                  <span class="svg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <use href="img/sprite.svg#arrowDown2"></use>
+                    </svg>
+                  </span>
+                </button>
+                <div class="drop-down-2__list">
+                  <a href="#" class="drop-down-2__link">2023</a>
+                  <a href="#" class="drop-down-2__link">2022</a>
+                  <a href="#" class="drop-down-2__link">2021</a>
+                  <a href="#" class="drop-down-2__link">2020</a>
+                </div>
+              </div>
+  
+              <div class="drop-down-2 big">
+                <button class="drop-down-2__btn btn-reset">
+                  <span class="text">Сфера</span>
+                  <span class="svg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <use href="img/sprite.svg#arrowDown2"></use>
+                    </svg>
+                  </span>
+                </button>
+                <div class="drop-down-2__list">
+                  <a href="#" class="drop-down-2__link">Сфера 0</a>
+                  <a href="#" class="drop-down-2__link">Сфера 1</a>
+                  <a href="#" class="drop-down-2__link">Сфера 2</a>
+                  <a href="#" class="drop-down-2__link">Сфера 3</a>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-reset-filter-news btn-reset">
+              <span class="svg">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <use href="img/sprite.svg#resetFilter"></use>
+                </svg>
+              </span>
+              <span class="text">Сбросить фильтры</span>
+            </button>
+          </div>
+
+          <div class="news-page__box-list">
+            <ul class="list-news-page-1 list-reset">
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/1.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения» обеспечил электроснабжение нового завода в Свердловской области</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения» успешно завершил испытания гибридных ячеек для уральского завода</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/3.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Группа «НЭК» формирует дивизион высоковольтных решений – «НЭК.ВВР»</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/1.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения» обеспечил электроснабжение нового завода в Свердловской области</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                      </span>
+                      <span class="card-news__content">
+                        <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                      </span>
+                    </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-news">
+                  <a href="#" class="card-news__link">
+                    <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                    <span class="card-news__img">
+                      <img class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость">
+                    </span>
+                    <span class="card-news__content">
+                      <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+            </ul>
+            <div class="pagination-type-1">
+              <a href="#" class="pagination-type-1__main-link">
+                <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                  <use href="img/sprite.svg#arrowPaginPrev"></use>
+                </svg>
+              </a>
+              <a href="#" class="pagination-type-1__link active">1</a>
+              <a href="#" class="pagination-type-1__link">2</a>
+              <a href="#" class="pagination-type-1__link">3</a>
+              <a href="#" class="pagination-type-1__main-link">
+                <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                  <use href="img/sprite.svg#arrowPaginNext"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section feedback">
+      <div class="container">
+        <div class="feedback__content">
+
+          <article class="card-feedback">
+            <div class="card-feedback__left">
+              <div class="section-title">
+                <h2>Есть вопросы? <br> Задайте их прямо сейчас!</h2>
+                <p>Вы можете позвонить нам по телефону <a href="tel:88005001616">8 800 500 16 16</a> или написать нам на
+                  почту <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>. Также Вы можете заполнить форму ниже и
+                  мы свяжемся с Вами в ближайшее время.</p>
+              </div>
+            </div>
+            <div class="card-feedback__right">
+              <div class="form-type-1">
+                <form action="#" class="js-form">
+                  <div class="form-type-1__wrapper">
+                    <div class="form-type-1__group-input">
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input js-phone-mask required required-phone" type="text"
+                          placeholder="Номер телефона">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required required-mail" type="text" placeholder="Эл. адрес">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="textarea-type-1">
+                        <textarea class="textarea-type-1__text" maxlength="2000" placeholder="Ваш вопрос"></textarea>
+                      </label>
+                    </div>
+                    <div class="form-type-1__group-file">
+                      <div class="input-type-file">
+                        <label class="input-type-file__label">
+                          <input class="js-file js-file-doc js-file-one" type="file" name="files" multiple
+                            accept=".pdf,.jpg,.jpeg,.png">
+                          <span class="text">Загрузить файл</span>
+                          <span class="svg">
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                              <use href="img/sprite.svg#arrowFile"></use>
+                            </svg>
+                          </span>
+                        </label>
+                        <p class="input-type-file__desc">Допустимые форматы: doc, docx, xlsx <br> Допустимый размер: не
+                          более 5 MB</p>
+                      </div>
+                    </div>
+                    <div class="form-type-1__group-bth">
+                      <button class="btn-submit btn-reset" type="submit">
+                        <span class="text">Связаться с нами</span>
+                      </button>
+                    </div>
+                    <div class="form-type-1__group-checkbox">
+                      <label class="checkbox-type-1">
+                        <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                        <span class="checkbox-type-1__icon"></span>
+                        <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a
+                            href="#">обработку персональных данных</a>.</span>
+                      </label>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+.swiper-type-2 {
+  overflow: hidden;
+  @media (max-width: 1250px) {
+    overflow: visible;
+  }
+  .swiper-slide {
+    width: auto;
+  }
+  &:not(.load) .swiper-wrapper {
+    animation: swiper-type-1-fade 0.3s ease-in-out;
+  }
+  .swiper-btn-line-type-1 {
+    transition: opacity 0.3s ease-in-out;
+  }
+  &.load {
+    position: relative;
+    .swiper-wrapper {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .swiper-btn-line-type-1 {
+      opacity: 0;
+      pointer-events: none;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(50% - 16px);
+      left: calc(50% - 16px);
+      width: 32px;
+      height: 32px;
+      border: 5px solid #cfcfcf;
+      border-top-color: #00cb62;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+}

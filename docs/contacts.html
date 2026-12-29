@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты</title>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Regular.woff2" crossorigin fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-SemiBold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Bold.woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/style.css?_v=20261209192852" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261209192852"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261209192852" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261209192852" defer></script>
+  <script src="js/fslightbox.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/main.js?_v=20261209192852"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+
+<body>
+  <header class="header top js-header">
+  <div class="container">
+    <div class="header__line-top">
+      <div class="header__logo">
+        <div class="logo">
+          <a href="/" class="logo__link">
+            <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+          </a>
+        </div>
+      </div>
+
+      <div class="header__contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+        
+        <div class="header__contact-group">
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+              <use href="img/sprite.svg#tg"></use>
+            </svg>
+          </a>
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#mk"></use>
+            </svg>
+          </a>
+          <button class="btn-search-top btn-reset">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#search"></use>
+            </svg>
+          </button>
+          <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+            <span class="text">Связаться с нами</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header__burger">
+        <button class="btn-reset burger js-burger-btn">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none">
+            <use href="img/sprite.svg#burger"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__line-bottom js-burger-menu">
+
+      <button class="btn-reset btn-close js-close-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <use href="img/sprite.svg#close"></use>
+        </svg>
+      </button>
+      
+      <div class="header__search">
+        <div class="search">
+          <form>
+            <div class="search__wrapper">
+              <label class="input-search">
+                <input type="text" placeholder="Поиск">
+              </label>
+              <button class="btn-reset btn-search" type="submit">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <use href="img/sprite.svg#search"></use>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="custom-scroll js-custom-scroll header__scroll" data-custom-scroll-media="(max-width: 1020px)">
+        <div class="custom-scroll__viewport">
+          <div class="header__menu">
+            <nav class="header__nav">
+              <ul class="list-reset list-menu">
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Продукция</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Продукция 1 фуафуаа фаук фафук ыаыака ыукыук</a>
+                      <a href="#" class="drop-down-1__link">Продукция 2</a>
+                      <a href="#" class="drop-down-1__link">Продукция 3</a>
+                      <a href="#" class="drop-down-1__link">Продукция 4</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Сервис</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">О компании</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">О компании 1</a>
+                      <a href="#" class="drop-down-1__link">О компании 2</a>
+                      <a href="#" class="drop-down-1__link">О компании 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Проекты</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Карьера</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Карьера 1</a>
+                      <a href="#" class="drop-down-1__link">Карьера 2</a>
+                      <a href="#" class="drop-down-1__link">Карьера 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Новости</a>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Контакты</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="header__download">
+              <a href="#" download="" class="link-download">
+                <span class="text">Скачать каталог</span>
+                <span class="svg">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <use href="img/sprite.svg#arrowDownWhite"></use>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="custom-scroll__track" aria-hidden="true">
+          <div class="custom-scroll__thumb"></div>
+        </div>
+      </div>
+
+      <div class="header__mobile-contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+
+        <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+          <span class="text">Связаться с нами</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+  <main class="main">
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="#"><span>Главная страница</span></a>
+          <span>Контакты</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-main-title">
+      <div class="container">
+        <h1>Контакты</h1>
+        <p class="page-main-title__desc">На этой странице вы найдете актуальные адреса и телефоны производственных площадок и сервисных центров Эйч Энерджи по России, а также их точное расположение на карте</p>
+      </div>
+    </div>
+
+    <section class="section contact-list">
+      <div class="container">
+        <div class="contact-list__content">
+          <div class="contact-list__info">
+            <article class="card-contact-info-small">
+              <div class="card-contact-info-small__top">4</div>
+              <div class="card-contact-info-small__bottom">Офиса</div>
+            </article>
+            <article class="card-contact-info-small">
+              <div class="card-contact-info-small__top">3</div>
+              <div class="card-contact-info-small__bottom">Производственные площадки</div>
+            </article>
+            <article class="card-contact-info">
+              <div class="card-contact-info__top">В составе компании</div>
+              <div class="card-contact-info__bottom">
+                <ul>
+                  <li>
+                    <span class="cont-tag">Сервисные центры высоковольтного оборудования</span>
+                  </li>
+                  <li>
+                    <span class="cont-tag">Сервисные центры трансформаторного оборудования</span>
+                  </li>
+                  <li>
+                    <span class="cont-tag">Тренинговые центры</span>
+                  </li>
+                  <li>
+                    <span class="cont-tag">Оборудование РЗА</span>
+                  </li>
+                  <li>
+                    <span class="cont-tag">Системы связи</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="card-contact-info">
+              <div class="card-contact-info__top"><a href="tel:88005001616">8 800 500 16 16</a></div>
+              <div class="card-contact-info__bottom">
+                <p>Единый многоканальный телефон, звонок по России бесплатный</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-tab">
+      <div class="container">
+        <div class="contact-tab__content js-parameters-tabs">
+          <div class="contact-tab__nav-line custom-scroll-horizontal js-custom-scroll-horizontal">
+            <div class="custom-scroll-horizontal__viewport">
+              <div class="contact-tab__nav-line-list">
+                <button class="contact-tab__btn active btn-reset js-parameters-tabs-btn" type="button" data-parameters-tabs-id="1">
+                  <span class="text">Главный офис</span>
+                </button>
+                <button class="contact-tab__btn btn-reset js-parameters-tabs-btn" type="button" data-parameters-tabs-id="2">
+                  <span class="text">Производственные площадки</span>
+                </button>
+                <button class="contact-tab__btn btn-reset js-parameters-tabs-btn" type="button" data-parameters-tabs-id="3">
+                  <span class="text">Сервисные и тренинг-центры</span>
+                </button>
+              </div>
+            </div>
+            <div class="custom-scroll-horizontal__track" aria-hidden="true">
+              <div class="custom-scroll-horizontal__thumb"></div>
+            </div>
+          </div>
+
+          <div class="contact-tab__list js-parameters-tabs-content">
+            <article class="card-contact" data-parameters-tabs-id="1">
+              <div class="card-contact__top">
+                <div class="card-contact__img">
+                  <picture><source data-srcset="img/card-contact/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-contact/1.jpg" alt="card-contact"></picture>
+                </div>
+              </div>
+              <div class="card-contact__bottom">
+                <span class="title">Главный офис</span>
+                <span class="address">Москва, 117335, Нахимовский проспект, д. 58</span>
+              </div>
+            </article>
+            <article class="card-contact" data-parameters-tabs-id="2">
+              <div class="card-contact__top">
+                <div class="card-contact__img">
+                  <picture><source data-srcset="img/card-contact/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-contact/1.jpg" alt="card-contact"></picture>
+                </div>
+              </div>
+              <div class="card-contact__bottom">
+                <span class="title">Главный офис</span>
+                <span class="address">Москва, 117335, Нахимовский проспект, д. 58</span>
+              </div>
+            </article>
+            <article class="card-contact" data-parameters-tabs-id="3">
+              <div class="card-contact__top">
+                <div class="card-contact__img">
+                  <picture><source data-srcset="img/card-contact/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-contact/1.jpg" alt="card-contact"></picture>
+                </div>
+              </div>
+              <div class="card-contact__bottom">
+                <span class="title">Главный офис</span>
+                <span class="address">Москва, 117335, Нахимовский проспект, д. 58</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-map">
+      <div class="container">
+        <div class="section-map__content">
+          <div class="section-small-title-line">
+            <h2>Объекты на карте</h2>
+          </div>
+
+          <div class="section-map__map">
+            <div class="map" id="map" role="region" aria-label="Объекты на карте"></div>
+
+            <div class="map-zoom" role="group" aria-label="Масштаб карты" hidden>
+              <button class="map-zoom__btn btn-reset" type="button" data-zoom="in" aria-label="Увеличить">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="map-zoom__btn btn-reset" type="button" data-zoom="out" aria-label="Уменьшить">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M1.5 7h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Точки карты. data-lat / data-lon — координаты. Попап открывается по клику на метку.
+                 В балун попадает разметка .map-card: картинку, название, адрес, телефон и почту можно менять. -->
+            <div class="map__points">
+              <article class="map-point" data-lat="57.6261" data-lon="39.8845">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Тренинговый центр"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Тренинговый центр</h3>
+                    <p class="map-card__address">Ярославль, 150000, ул. Свободы, д. 12</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@energy-h.ru">info@energy-h.ru</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="map-point" data-lat="55.6788" data-lon="37.6058">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Главный офис"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Главный офис</h3>
+                    <p class="map-card__address">Москва, 117335, Нахимовский проспект, д. 58</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@energy-h.ru">info@energy-h.ru</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="map-point" data-lat="55.6842" data-lon="37.6184">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Оборудование РЗА"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Оборудование РЗА</h3>
+                    <p class="map-card__address">Москва, 117335, Нахимовский проспект, д. 58, стр. 2</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@energy-h.ru">info@energy-h.ru</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="map-point" data-lat="55.6715" data-lon="37.5926">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Системы связи"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Системы связи</h3>
+                    <p class="map-card__address">Москва, 117335, Нахимовский проспект, д. 58, стр. 3</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@energy-h.ru">info@energy-h.ru</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="map-point" data-lat="56.1439" data-lon="47.2489">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Сервисный центр высоковольтного оборудования"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Сервисный центр высоковольтного оборудования</h3>
+                    <p class="map-card__address">Чебоксары, 428000, площадь Речников, д. 3</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@nec.vvr.pro">info@nec.vvr.pro</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="map-point" data-lat="55.1644" data-lon="61.4368">
+                <div class="map-card">
+                  <div class="map-card__media">
+                    <picture><source srcset="img/card-contact/1.webp" type="image/webp"><img src="img/card-contact/1.jpg" alt="Сервисный центр трансформаторного оборудования"></picture>
+                  </div>
+                  <div class="map-card__body">
+                    <h3 class="map-card__title">Сервисный центр трансформаторного оборудования</h3>
+                    <p class="map-card__address">Челябинск, 454000, ул. Кирова, д. 15</p>
+                    <div class="map-card__contacts">
+                      <a class="map-card__phone" href="tel:88005001616">8 800 500 16 16</a>
+                      <a class="map-card__email" href="mailto:info@energy-h.ru">info@energy-h.ru</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <script>
+              (function () {
+                var holder = document.currentScript && document.currentScript.parentElement;
+                if (!holder || !window.ymaps) return;
+
+                var mapNode = holder.querySelector('.map');
+                var pointsNode = holder.querySelector('.map__points');
+                if (!mapNode || !pointsNode) return;
+
+                var PIN_SIZE = 59;
+                var BALLOON_OFFSET = 48;
+                var CLOSE_SVG = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+                function getClusterCount(data) {
+                  var properties = data.properties;
+                  var iconContent = properties.get('iconContent');
+                  if (iconContent) return iconContent;
+
+                  var geoObjects = properties.get('geoObjects');
+                  if (!geoObjects) return '';
+                  if (typeof geoObjects.getLength === 'function') return geoObjects.getLength();
+                  if (typeof geoObjects.length === 'number') return geoObjects.length;
+                  return '';
+                }
+
+                function isMobileMap() {
+                  return window.innerWidth <= 1000;
+                }
+
+                ymaps.ready(function () {
+                  var map = new ymaps.Map(mapNode, {
+                    center: [56.35, 49],
+                    zoom: 7,
+                    controls: []
+                  }, {
+                    suppressMapOpenBlock: true,
+                    yandexMapDisablePoiInteractivity: true,
+                    avoidFractionalZoom: false
+                  });
+
+                  map.behaviors.disable('scrollZoom');
+
+                  var BalloonLayout = ymaps.templateLayoutFactory.createClass(
+                    '<div class="map-balloon">' +
+                      '<div class="map-balloon__content"></div>' +
+                      '<button class="map-balloon__close btn-reset" type="button" aria-label="Закрыть">' + CLOSE_SVG + '</button>' +
+                      '<div class="map-balloon__tail"></div>' +
+                    '</div>',
+                    {
+                      build: function () {
+                        this.constructor.superclass.build.call(this);
+                        this._element = this.getParentElement().querySelector('.map-balloon');
+                        if (!this._element) return;
+
+                        var content = this._element.querySelector('.map-balloon__content');
+                        content.innerHTML = this.getData().properties.get('balloonContent') || '';
+
+                        this._onCloseClick = this._onCloseClick || function (event) {
+                          event.preventDefault();
+                          this.events.fire('userclose');
+                        }.bind(this);
+
+                        this._onResize = this._onResize || function () {
+                          this._applyOffset();
+                          this.events.fire('shapechange');
+                        }.bind(this);
+
+                        this._element.querySelector('.map-balloon__close').addEventListener('click', this._onCloseClick);
+                        window.addEventListener('resize', this._onResize);
+                        this._applyOffset();
+                      },
+                      clear: function () {
+                        if (this._element) {
+                          var button = this._element.querySelector('.map-balloon__close');
+                          if (button && this._onCloseClick) {
+                            button.removeEventListener('click', this._onCloseClick);
+                          }
+                        }
+                        if (this._onResize) {
+                          window.removeEventListener('resize', this._onResize);
+                        }
+                        this.constructor.superclass.clear.call(this);
+                      },
+                      onSublayoutSizeChange: function () {
+                        BalloonLayout.superclass.onSublayoutSizeChange.apply(this, arguments);
+                        if (!this._element) return;
+                        this._applyOffset();
+                        this.events.fire('shapechange');
+                      },
+                      _applyOffset: function () {
+                        if (!this._element) return;
+                        var width = this._element.offsetWidth;
+                        var height = this._element.offsetHeight;
+                        this._element.style.left = (-width / 2) + 'px';
+                        this._element.style.top = (-(height + BALLOON_OFFSET)) + 'px';
+                      },
+                      getShape: function () {
+                        if (!this._element) {
+                          return BalloonLayout.superclass.getShape.call(this);
+                        }
+                        var left = parseFloat(this._element.style.left) || 0;
+                        var top = parseFloat(this._element.style.top) || 0;
+                        return new ymaps.shape.Rectangle(new ymaps.geometry.pixel.Rectangle([
+                          [left, top],
+                          [left + this._element.offsetWidth, top + this._element.offsetHeight + BALLOON_OFFSET]
+                        ]));
+                      }
+                    }
+                  );
+
+                  var PinLayout = ymaps.templateLayoutFactory.createClass(
+                    '<div class="map-pin"><div class="map-pin__icon"><img src="img/local.svg" alt="" width="' + PIN_SIZE + '" height="' + PIN_SIZE + '"></div></div>'
+                  );
+
+                  var ClusterLayout = ymaps.templateLayoutFactory.createClass(
+                    '<div class="map-cluster-layout"><div class="map-cluster"><span class="map-cluster__count"></span></div></div>',
+                    {
+                      build: function () {
+                        this.constructor.superclass.build.call(this);
+                        var countNode = this.getParentElement().querySelector('.map-cluster__count');
+                        if (countNode) {
+                          countNode.textContent = getClusterCount(this.getData());
+                        }
+                      }
+                    }
+                  );
+
+                  var placemarkOptions = {
+                    iconLayout: PinLayout,
+                    iconShape: {
+                      type: 'Circle',
+                      coordinates: [0, 0],
+                      radius: PIN_SIZE / 2
+                    },
+                    hideIconOnBalloonOpen: false,
+                    balloonShadow: false,
+                    balloonCloseButton: false,
+                    balloonPanelMaxMapArea: 0,
+                    balloonAutoPan: true,
+                    balloonAutoPanMargin: 16,
+                    balloonLayout: BalloonLayout,
+                    openBalloonOnClick: true,
+                    hasHint: false
+                  };
+
+                  var clusterer = new ymaps.Clusterer({
+                    clusterIconLayout: ClusterLayout,
+                    clusterIconShape: {
+                      type: 'Circle',
+                      coordinates: [0, 0],
+                      radius: 36
+                    },
+                    clusterDisableClickZoom: false,
+                    gridSize: 64
+                  });
+
+                  var placemarks = [];
+
+                  pointsNode.querySelectorAll('.map-point').forEach(function (point) {
+                    var card = point.querySelector('.map-card');
+                    var lat = parseFloat(point.getAttribute('data-lat'));
+                    var lon = parseFloat(point.getAttribute('data-lon'));
+                    if (!card || Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+                    placemarks.push(new ymaps.Placemark([lat, lon], {
+                      balloonContent: card.outerHTML
+                    }, placemarkOptions));
+                  });
+
+                  clusterer.add(placemarks);
+                  map.geoObjects.add(clusterer);
+
+                  function fitMap() {
+                    if (!isMobileMap()) {
+                      map.setBounds([[54.7, 34.8], [58.9, 62.4]], {
+                        checkZoomRange: true,
+                        zoomMargin: 16,
+                        duration: 0
+                      });
+                      return;
+                    }
+
+                    var bounds = clusterer.getBounds();
+                    if (!bounds) return;
+
+                    map.setBounds(bounds, {
+                      checkZoomRange: true,
+                      zoomMargin: [56, 32, 28, 32],
+                      duration: 0
+                    });
+                  }
+
+                  fitMap();
+
+                  var zoomRoot = holder.querySelector('.map-zoom');
+                  if (zoomRoot) {
+                    var zoomInButton = zoomRoot.querySelector('[data-zoom="in"]');
+                    var zoomOutButton = zoomRoot.querySelector('[data-zoom="out"]');
+
+                    function syncZoomButtons() {
+                      var range = map.zoomRange.getCurrent();
+                      var zoom = map.getZoom();
+                      if (!range) return;
+                      if (zoomInButton) zoomInButton.disabled = zoom >= range[1] - 0.001;
+                      if (zoomOutButton) zoomOutButton.disabled = zoom <= range[0] + 0.001;
+                    }
+
+                    function onZoomClick(event) {
+                      var delta = event.currentTarget.getAttribute('data-zoom') === 'in' ? 1 : -1;
+                      map.setZoom(map.getZoom() + delta, {
+                        checkZoomRange: true,
+                        duration: 200
+                      });
+                    }
+
+                    if (zoomInButton) zoomInButton.addEventListener('click', onZoomClick);
+                    if (zoomOutButton) zoomOutButton.addEventListener('click', onZoomClick);
+
+                    map.events.add('boundschange', syncZoomButtons);
+                    syncZoomButtons();
+                    zoomRoot.hidden = false;
+                  }
+
+                  var breakpointIsMobile = isMobileMap();
+                  var resizeTimer = 0;
+                  window.addEventListener('resize', function () {
+                    window.clearTimeout(resizeTimer);
+                    resizeTimer = window.setTimeout(function () {
+                      map.container.fitToViewport();
+                      var nextIsMobile = isMobileMap();
+                      if (nextIsMobile !== breakpointIsMobile) {
+                        breakpointIsMobile = nextIsMobile;
+                        fitMap();
+                      }
+                    }, 150);
+                  });
+                });
+              })();
+            </script>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section feedback">
+      <div class="container">
+        <div class="feedback__content">
+
+          <article class="card-feedback">
+            <div class="card-feedback__left">
+              <div class="section-title">
+                <h2>Есть вопросы? <br> Задайте их прямо сейчас!</h2>
+                <p>Вы можете позвонить нам по телефону <a href="tel:88005001616">8 800 500 16 16</a> или написать нам на
+                  почту <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>. Также Вы можете заполнить форму ниже и
+                  мы свяжемся с Вами в ближайшее время.</p>
+              </div>
+            </div>
+            <div class="card-feedback__right">
+              <div class="form-type-1">
+                <form action="#" class="js-form">
+                  <div class="form-type-1__wrapper">
+                    <div class="form-type-1__group-input">
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input js-phone-mask required required-phone" type="text"
+                          placeholder="Номер телефона">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required required-mail" type="text" placeholder="Эл. адрес">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="textarea-type-1">
+                        <textarea class="textarea-type-1__text" maxlength="2000" placeholder="Ваш вопрос"></textarea>
+                      </label>
+                    </div>
+                    <div class="form-type-1__group-file">
+                      <div class="input-type-file">
+                        <label class="input-type-file__label">
+                          <input class="js-file js-file-doc js-file-one" type="file" name="files" multiple
+                            accept=".pdf,.jpg,.jpeg,.png">
+                          <span class="text">Загрузить файл</span>
+                          <span class="svg">
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                              <use href="img/sprite.svg#arrowFile"></use>
+                            </svg>
+                          </span>
+                        </label>
+                        <p class="input-type-file__desc">Допустимые форматы: doc, docx, xlsx <br> Допустимый размер: не
+                          более 5 MB</p>
+                      </div>
+                    </div>
+                    <div class="form-type-1__group-bth">
+                      <button class="btn-submit btn-reset" type="submit">
+                        <span class="text">Связаться с нами</span>
+                      </button>
+                    </div>
+                    <div class="form-type-1__group-checkbox">
+                      <label class="checkbox-type-1">
+                        <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                        <span class="checkbox-type-1__icon"></span>
+                        <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a
+                            href="#">обработку персональных данных</a>.</span>
+                      </label>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__logo">
+          <div class="logo">
+            <a href="/" class="logo__link">
+              <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__menu">
+          <nav class="footer__nav">
+            <ul class="list-reset list-foot-menu">
+              <li>
+                <a href="#" class="link-foot-menu">Продукция</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Сервис</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">О компании</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Проекты</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Карьера</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Новости</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Контакты</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__contacts">
+          <div class="footer__contacts-head">
+            <div class="box-info">
+              <span class="text">Главный офис</span>
+              <span class="desc">117335, г. Москва, Нахимовский проспект, д. 58</span>
+            </div>
+            <a href="#" class="link-map">Показать на карте</a>
+          </div>
+
+          <div class="footer__info-group">
+            <div class="box-info phone">
+              <span class="text">Телефон</span>
+              <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+            </div>
+            <div class="box-info mail">
+              <span class="text">Эл. адрес</span>
+              <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+            </div>
+          </div>
+
+          <div class="footer__contact-group">
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+                <use href="img/sprite.svg#tg"></use>
+              </svg>
+            </a>
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <use href="img/sprite.svg#mk"></use>
+              </svg>
+            </a>
+            <button class="btn-type-1 btn-reset" type="button">
+              <span class="text">Связаться с нами</span>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-left">
+        <p>© 2026</p>
+        <p>Все права защищены</p>
+        <a href="#" class="link-foot-bottom">Политика в области обработки персональных данных</a>
+      </div>
+      <div class="footer__bottom-right">
+        <a href="https://x2digital.ru/" class="link-x2digital">
+          <img class="Load" img-lazy data-src="img/link-x2digital/x2_digital.svg" alt="x2digital" >
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal contact-us" id="contact-us">
+  <div class="modal__body">
+    <div class="contact-us__window">
+      <button class="contact-us__close modal__close btn-reset js-close-modal" type="button" aria-label="Закрыть">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <use href="img/sprite.svg#closeModal"></use>
+        </svg>
+      </button>
+      <div class="contact-us__top">
+        <div class="contact-us__title">
+          <h2>Связаться с нами</h2>
+        </div>
+        <div class="contact-us__desc">
+          <p>
+            Вы можете позвонить нам по телефону
+            <a href="tel:88005001616">8 800 500 16 16</a>
+            или написать нам на почту
+            <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>.
+            Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.
+          </p>
+        </div>
+      </div>
+      <div class="contact-us__bottom">
+        <div class="form-type-1">
+          <form action="#" class="js-form">
+            <div class="form-type-1__wrapper">
+              <div class="form-type-1__group-input">
+                <label class="input-type-1">
+                  <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+                <label class="input-type-1">
+                  <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+              </div>
+              <div class="form-type-1__group-bth">
+                <button class="btn-submit btn-reset" type="submit">
+                  <span class="text">Связаться с нами</span>
+                </button>
+              </div>
+              <div class="form-type-1__group-checkbox">
+                <label class="checkbox-type-1">
+                  <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                  <span class="checkbox-type-1__icon"></span>
+                  <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

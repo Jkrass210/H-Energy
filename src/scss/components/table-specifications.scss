@@ -1,0 +1,75 @@
+.table-specifications {
+  // Фиксированная раскладка: ширина колонки общая для всех строк, длинный текст растит только высоту.
+  display: table;
+  max-width: 1020px;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  &__line {
+    display: table-row;
+  }
+
+  &__cell {
+    display: table-cell;
+    width: auto;
+    padding: 20px 28px;
+    vertical-align: middle;
+    color: var(--black, #141414);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+    &:first-child {
+      width: 580px;
+    }
+  }
+
+  &__line.head {
+    background-color: var(--gray-80, #ededed);
+
+    // Border-radius on display: table-row has no effect.
+    // Solution: apply border-radius to the first and last cell in the row.
+    > .table-specifications__cell:first-child {
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+    > .table-specifications__cell:last-child {
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+  }
+
+  &__line.head &__cell {
+    font-weight: 500;
+    line-height: 28px;
+  }
+
+  &__line:not(.head):not(:last-child) &__cell {
+    border-bottom: 1px solid var(--gray-50, #f5f5f5);
+  }
+
+  @media (max-width: 1000px) {
+    /* margin: 0 -16px; */
+    padding: 0 16px;
+    width: max(100%, calc(620px + 32px));
+    min-width: calc(620px + 32px);
+
+    .table-specifications__cell {
+      &:nth-child(1) {
+        width: 52.903%;
+      }
+
+      &:nth-child(2) {
+        width: 24.194%;
+      }
+
+      &:nth-child(3) {
+        width: 22.903%;
+      }
+    }
+  }
+}

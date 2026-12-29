@@ -1,0 +1,112 @@
+.breadcrumbs {
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 28px;
+    flex-wrap: wrap;
+    padding-bottom: 28px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--gray-200);
+
+    @media (max-width: 1250px) {
+      padding-top: 28px;
+      padding-bottom: 32px;
+    }
+
+    @media (max-width: 1020px) {
+      padding-top: 20px;
+      padding-bottom: 24px;
+
+      > a,
+      > span {
+        max-width: 100%;
+      }
+
+      > span,
+      > a > span {
+        white-space: normal;
+      }
+
+      > a > span {
+        min-width: 0;
+        flex-shrink: 1;
+      }
+
+      // flex-wrap: nowrap;
+      // gap: 0;
+      // min-width: 0;
+      // overflow: hidden;
+
+      // > a,
+      // > span {
+      //   display: block;
+      //   min-width: 0;
+      //   overflow: hidden;
+      //   white-space: nowrap;
+      // }
+
+      // > span {
+      //   text-overflow: ellipsis;
+      // }
+
+      // // Многоточие только у текста. Тире стоит следом и обрезается,
+      // // когда для полной подписи уже не хватает места.
+      // > a > span {
+      //   display: inline-block;
+      //   max-width: 100%;
+      //   overflow: hidden;
+      //   text-overflow: ellipsis;
+      //   vertical-align: middle;
+      // }
+
+      // > a::after {
+      //   display: inline-block;
+      //   margin-right: 8px;
+      //   vertical-align: middle;
+      // }
+
+      // // Правые пункты сжимаются сильнее, поэтому троеточие остаётся только у последнего видимого.
+      // @for $i from 1 through 10 {
+      //   > :nth-child(#{$i}) {
+      //     flex-shrink: pow(65536, $i - 1);
+      //   }
+      // }
+    }
+  }
+
+  a,
+  span {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 12px;
+      height: 1px;
+      margin-left: 8px;
+      background-color: var(--green);
+      border-radius: 50px;
+      transform: translateY(1px);
+    }
+
+    @media (min-width: 1021px) {
+      &:hover {
+        color: var(--green);
+      }
+    }
+  }
+
+  &__wrapper > span {
+    color: var(--black);
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+  }
+}

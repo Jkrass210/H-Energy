@@ -1,0 +1,94 @@
+.section-add-team {
+  &__content {
+    border-radius: 24px;
+    background: radial-gradient(50% 50% at 50% 50%, #E8F7F0 0%, #D9F2E5 100%);
+    padding: 48px;
+    @media (max-width: 1250px) {
+      padding: 32px;
+    }
+    @media (max-width: 1020px) {
+      padding: 24px;
+    }
+  }
+  &__link-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    @media (max-width: 1250px) {
+      gap: 16px;
+    }
+    @media (max-width: 1020px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  &__link {
+    padding: 24px;
+    border-radius: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    transition: background-color 0.3s ease-in-out;
+    @media (max-width: 1250px) {
+      padding: 16px;
+    }
+    @media (max-width: 1020px) {
+      padding: 24px;
+    }
+    @media (min-width: 1001px) {
+      &:hover, &:focus-visible {
+        background-color: var(--gray-80);
+        .right {
+          color: #1ff385;
+        }
+      }
+    }
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      @media (max-width: 1250px) {
+        gap: 16px;
+      }
+      .icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #D9F2E5;
+        border-radius: 100%;
+        img {
+          border-radius: 100%;
+          width: 48px;
+          height: 48px;
+          object-fit: cover;
+          flex-shrink: 0;
+        }
+      }
+      .text {
+        color: #000;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 135%;
+        @media (max-width: 1250px) {
+          font-size: 22px;
+        }
+        @media (max-width: 1020px) {
+          font-size: 18px;
+        }
+      }
+    }
+    .right {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      color: var(--green);
+      transition: color 0.3s ease-in-out;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+.projects {
+  &__line-nav {
+    margin-bottom: 16px;
+    min-width: 0;
+    --custom-scroll-horizontal-track-height: 4px;
+    --custom-scroll-horizontal-track-left: 0px;
+    --custom-scroll-horizontal-track-right: 0px;
+    --custom-scroll-horizontal-track-bottom: -10px;
+    --custom-scroll-horizontal-track-color: transparent;
+    --custom-scroll-horizontal-thumb-color: var(--green);
+    --custom-scroll-horizontal-thumb-radius: 999px;
+
+    &.custom-scroll-horizontal {
+      overflow: visible;
+    }
+    
+  }
+
+  &__line-nav-list {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+  }
+
+  .custom-scroll-horizontal__viewport {
+    min-width: 0;
+    max-width: 100%;
+    @media (max-width: 1250px) {
+      padding: 0 24px;
+      margin: 0 -24px;
+      max-width: calc(100% + 24px + 24px);
+      width: calc(100% + 24px + 24px);
+    }
+    @media (max-width: 1000px) {
+      padding: 0 16px;
+      margin: 0 -16px;
+      max-width: calc(100% + 16px + 16px);
+      width: calc(100% + 16px + 16px);
+    }
+  }
+
+  .custom-scroll-horizontal__track {
+    @media (max-width: 1000px) {
+      opacity: 0 !important;
+    }
+  }
+
+  &__box-swiper {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  &__boxs-swipers:not(:has(.projects__box-swiper.is-active)) > .projects__box-swiper:first-child {
+    display: block;
+  }
+}

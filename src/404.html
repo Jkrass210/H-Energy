@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Страница не найдена"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+    <section class="section section-404">
+      <div class="container">
+        <div class="section-404__content">
+          <div class="section-404__img">
+            <picture>
+              <source data-srcset="img/404/404-1020.svg" media="(max-width: 500px)">
+              <img class="Load" img-lazy data-src="img/404/404-1920.svg" alt="404">
+            </picture>
+          </div>
+          <div class="section-404__info">
+            <h1 class="section-404__title">Страница не найдена</h1>
+            <p class="section-404__text">Запрашиваемый документ или раздел недоступен. Вероятно, страница была перемещена в связи с обновлением структуры сайта, удалена, либо в адресной строке допущена неточность.</p>
+          </div>
+          <a class="section-404__btn" href="main.html">Вернуться на главную</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

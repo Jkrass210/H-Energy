@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+@@include('html/components/head.html',{"title":"Результаты поиска"})
+
+<body>
+  @@include('html/boxs/header.html')
+  <main class="main">
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="breadcrumbs__wrapper">
+          <a href="#"><span>Главная страница</span></a>
+          <span>Результаты поиска</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="page-main-title">
+      <div class="container">
+        <h1>Результаты поиска</h1>
+        <p class="page-main-title__desc">На этой странице вы найдете актуальные адреса и телефоны производственных площадок и сервисных центров Эйч Энерджи по России, а также их точное расположение на карте</p>
+      </div>
+    </div> -->
+
+    <section class="section section-search-results">
+      <div class="container">
+        <div class="section-search-results__content">
+          <div class="section-search-results__top">
+            <div class="search-line">
+              <form>
+                <div class="search-line__wrapper">
+                  <input class="search-line__input" type="text" placeholder="Введите ваш запрос">
+                  <button class="search-line__btn btn-reset" type="submit">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <use href="img/sprite.svg#search"></use>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="section-search-results__bottom">
+            <div class="section-search-results__head">
+              <div class="page-main-title">
+                <h1>Результаты поиска</h1>
+              </div>
+              <p>По вашему запросу <b>«Трансформатор»</b> найдено 3 результата</p>
+            </div>
+
+            <div class="section-search-results__body">
+              <div class="section-search-results__body-inner">
+                <article class="card-search-results">
+                  <span>Статья</span>
+                  <a href="#">Скрытая угроза — старение бумажно-масляной изоляции!</a>
+                  <p>Частичные разряды — это дефекты, которые возникают внутри оборудования и постепенно разрушают изоляцию. Для энергосистемы — это сродни бомбе замедленного действия, ведущей к аварии. Оборудование должно надежно работать в самых неблагоприятных условиях и быть устойчивым к пиковым нагрузкам. Главными методами раннего выявления проблем являются: тепловизионный контроль и хроматографический анализ масла силового <b>трансформатора</b> Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deleniti minima repellendus necessitatibus ratione accusantium nihil possimus explicabo aspernatur hic ex, delectus molestias sit ipsa iste, porro, fugiat minus saepe nisi.</p>
+                </article>
+                <article class="card-search-results">
+                  <span>Проект</span>
+                  <a href="#">Комплексная модернизация ПС 220 кВ «Северная»</a>
+                  <p>В рамках региональной целевой программы наши инженеры выполнили полный цикл работ по шеф-монтажу и замене <b>трансформаторов</b>. Устаревшее распределительное оборудование было заменено на современные элегазовые решения с микропроцессорной защитой. Благодаря этому повысилась общая отказоустойчивость энергоузла, а затраты на регулярное техническое обслуживание снизились на 40% Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deleniti minima repellendus necessitatibus ratione accusantium nihil possimus explicabo aspernatur hic ex, delectus molestias sit ipsa iste, porro, fugiat minus saepe nisi.</p>
+                </article>
+                <article class="card-search-results">
+                  <span>О компании</span>
+                  <a href="#">Наши производственные мощности и лаборатории</a>
+                  <p>«Эйч Энерджи» располагает собственными высокотехнологичными площадками, <b>трансформаторами</b>, выстроенными по передовым стандартам. Мы самостоятельно проектируем, тестируем и выпускаем высоковольтное оборудование для нужд электроэнергетики. Современные испытательные стенды позволяют имитировать любые критические нагрузки, гарантируя абсолютную надежность каждого выпущенного аппарата Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deleniti minima repellendus necessitatibus ratione accusantium nihil possimus explicabo aspernatur hic ex, delectus molestias sit ipsa iste, porro, fugiat minus saepe nisi.</p>
+                </article>
+              </div>
+              <div class="pagination-type-1">
+                <a href="#" class="pagination-type-1__main-link">
+                  <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                    <use href="img/sprite.svg#arrowPaginPrev"></use>
+                  </svg>
+                </a>
+                <a href="#" class="pagination-type-1__link active">1</a>
+                <a href="#" class="pagination-type-1__link">2</a>
+                <a href="#" class="pagination-type-1__link">3</a>
+                <a href="#" class="pagination-type-1__main-link">
+                  <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                    <use href="img/sprite.svg#arrowPaginNext"></use>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+ 
+
+
+
+
+  </main>
+  @@include('html/boxs/footer.html')
+</body>
+
+</html>

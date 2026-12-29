@@ -1,0 +1,97 @@
+.drop-down-2 {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  &.big {
+    @media (max-width: 550px) {
+      flex: 1 1 auto;
+    }
+    .drop-down-2__btn {
+      min-width: 240px;
+      @media (max-width: 550px) {
+        min-width: auto;
+        flex: 1 1 auto;
+      }
+    }
+  }
+  &.active {
+    .drop-down-2__btn {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+    .drop-down-2__list {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
+  &__btn {
+    padding: 16px 18px;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    color: var(--black, #141414);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+    border-radius: 1000px;
+    border: 1px solid var(--gray-80, #EDEDED);
+
+    @media (min-width: 1021px) {
+      &:hover, &:focus-visible {
+        border-color: var(--green);
+        color: var(--white);
+        background-color: var(--green);
+      }
+    }
+    .svg {
+      display: flex;
+    }
+    svg {
+      transition: transform 0.3s ease-in-out;
+    }
+  }
+  &__list {
+    z-index: 3;
+    border-radius: 24px;
+    background: var(--white, #FFF);
+    padding: 16px;
+    width: 100%;
+    min-width: 120px;
+    position: absolute;
+    top: calc(100% + 8px);
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.08);
+
+  }
+  &__link {
+    padding: 14px;
+    color: var(--black, #141414);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 125%;
+    &.selected {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1021px) {
+      &:hover, &:focus-visible {
+        color: var(--green);
+      }
+    }
+  }
+}

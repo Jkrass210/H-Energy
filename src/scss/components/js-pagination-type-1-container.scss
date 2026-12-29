@@ -1,0 +1,39 @@
+// Состояния клиентской пагинации. Внешний вид кнопок — в pagination-type-1.
+.js-pagination-type-1-container {
+  .js-pagination-type-1-list {
+    align-content: start;
+
+    &.is-pagination-type-1-animating {
+      overflow: hidden;
+    }
+  }
+
+  .js-pagination-type-1 {
+    flex-wrap: wrap;
+
+    &.is-pagination-type-1-collapsed {
+      flex-wrap: nowrap;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    .pagination-type-1__link--ellipsis {
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .pagination-type-1__main-link,
+    .pagination-type-1__link {
+      font-family: inherit;
+
+      &.is-disabled {
+        opacity: 0.4;
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+  }
+}

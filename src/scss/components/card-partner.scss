@@ -1,0 +1,27 @@
+.card-partner {
+  height: 84px !important;
+  max-height: 84px;
+  min-height: 84px;
+  padding: 5px 16px;
+  @media (max-width: 1250px) {
+    height: 80px !important;
+    max-height: 80px;
+    min-height: 80px;
+    padding: 3px 7px;
+  }
+  @media (max-width: 1020px) {
+    height: 84px !important;
+    max-height: 84px;
+    min-height: 84px;
+    padding: 13px 0;
+  }
+  &__img {
+    width: 100%;
+    height: 100%;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}

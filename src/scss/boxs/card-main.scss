@@ -1,0 +1,17 @@
+.card-main {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 232px;
+    @media (max-width: 1250px) {
+      gap: 124px;
+    }
+    @media (max-width: 1000px) {
+      gap: 112px;
+    }
+  }
+
+  &__bottom {
+    min-width: 0;
+  }
+}

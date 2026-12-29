@@ -1,0 +1,23 @@
+.swiper-btn-line-type-1 {
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  @media (max-width: 1250px) {
+    padding-top: 28px;
+  }
+  &__group {
+    margin-right: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    &:has(.btn-swiper-type-1.swiper-button-lock) {
+      display: none;
+    }
+  }
+  .link-all-news {
+    margin-left: auto;
+  }
+}

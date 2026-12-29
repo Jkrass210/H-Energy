@@ -1,0 +1,228 @@
+.header {
+  padding-top: 0;
+  position: fixed;
+  z-index: 100;
+  width: 100%;
+  transition: padding-top 0.2s ease-in-out;
+  @media (max-width: 1020px) {
+    padding-top: 24px;
+  }
+
+  &.top {
+    padding-top: 20px;
+    @media (max-width: 1250px) {
+      padding-top: 24px;
+    }
+    @media (max-width: 1020px) {
+      padding-top: 24px;
+    }
+  }
+
+  &__line-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    padding: 0 28px;
+    background-color: var(--white);
+    border-radius: 24px;
+
+    @media (max-width: 1250px) {
+      height: 84px;
+      padding: 0 24px;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 1020px) {
+      height: 56px;
+      padding: 0 12px;
+      border-radius: 16px;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+
+    @media (max-width: 1250px) {
+      gap: 24px;
+    }
+
+    @media (max-width: 1020px) {
+      display: none;
+    }
+  }
+
+  &__info-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__contact-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    @media (max-width: 1250px) {
+      .btn-type-1 {
+        padding: 10px 15px;
+      }
+    }
+  }
+
+  &__burger {
+    display: none;
+
+    @media (max-width: 1020px) {
+      display: block;
+    }
+  }
+
+  &__line-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: -24px;
+    padding: 24px 28px 0;
+    min-height: 76px;
+    background-color: var(--gray-50);
+    border-radius: 0 0 20px 20px;
+
+    @media (max-width: 1250px) {
+      margin-top: -20px;
+      padding: 20px 24px 0;
+      min-height: 66px;
+    }
+
+    @media (max-width: 1020px) {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 24px;
+      margin: 0;
+      padding: 62px 16px 16px;
+      min-height: 0;
+      overflow: hidden;
+      background-color: var(--white);
+      border-radius: 0;
+      transform: translateX(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.4s ease, visibility 0.4s ease;
+
+      &.is-open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  &__search {
+    display: none;
+
+    @media (max-width: 1020px) {
+      display: block;
+      flex-shrink: 0;
+    }
+  }
+
+  &__scroll {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: none;
+
+    @media (min-width: 1021px) {
+      .custom-scroll__viewport {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .custom-scroll__track {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      min-height: 0;
+      overflow: hidden;
+      --custom-scroll-thumb-color: var(--green);
+      --custom-scroll-track-width: 4px;
+      --custom-scroll-track-top: 4px;
+      --custom-scroll-track-right: 0px;
+      --custom-scroll-track-bottom: 4px;
+
+      .custom-scroll__viewport {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding-right: 12px;
+      }
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+
+    @media (max-width: 1250px) {
+      gap: 16px;
+    }
+
+    @media (max-width: 1020px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  &__nav {
+    min-width: 0;
+    max-width: 100%;
+
+    @media (min-width: 1021px) {
+      flex: 1 1 auto;
+    }
+  }
+
+  &__download {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  &__mobile-contacts {
+    display: none;
+
+    @media (max-width: 1020px) {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      gap: 20px;
+
+      .header__info-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  }
+}

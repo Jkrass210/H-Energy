@@ -1,0 +1,68 @@
+.checkbox-type-1 {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &.error {
+      & + .checkbox-type-1__icon {
+        border-color: var(--error, #FF2C2C);
+      }
+    }
+
+    &:checked + .checkbox-type-1__icon {
+      border-color: var(--green);
+      background-image: url("../img/checkbox/check.svg");
+    }
+
+    /* &:focus-visible + .checkbox-type-1__icon {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    } */
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+    background-color: var(--white);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 10px;
+    transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+  }
+
+  &__text {
+    color: var(--black);
+    font-size: 13px;
+    line-height: normal;
+    letter-spacing: 0.312px;
+
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  @media (min-width: 1021px) {
+    &__text a:hover,
+    &__text a:focus-visible {
+      color: #1ff385;
+    }
+  }
+}

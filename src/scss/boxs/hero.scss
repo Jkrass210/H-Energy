@@ -1,0 +1,102 @@
+.hero {
+  padding-bottom: 0 !important;
+  overflow: hidden;
+  position: relative;
+  min-height: 800px;
+  height: 100dvh;
+  border-radius: 0 0 28px 28px;
+  background-color: #141414;
+  /* background-image: url('../img/hero/1.jpg'); */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  @media (max-width: 1250px) {
+    border-radius: 0 0 20px 20px;
+    min-height: 696px;
+  }
+
+  @media (max-width: 1020px) {
+    min-height: 728px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  @media (max-width: 550px) {
+    min-height: 680px;
+  }
+
+  .container {
+    position: relative;
+    height: 100%;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 48px;
+    height: 100%;
+    min-width: 0;
+    padding-top: 106px;
+    padding-bottom: 156px;
+
+    @media (max-width: 1250px) {
+      gap: 32px;
+      padding-top: 64px;
+      padding-bottom: 97px;
+    }
+
+    @media (max-width: 1020px) {
+      gap: 28px;
+      padding-top: 32px;
+      padding-bottom: 24px;
+    }
+  }
+
+  &__main-title {
+    width: 672px;
+    max-width: 100%;
+    min-width: 0;
+
+    h1 {
+      color: var(--wireframe-g_100, #F5F5F5);
+      font-size: 48px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 110%;
+      letter-spacing: -0.48px;
+      overflow-wrap: break-word;
+
+      @media (max-width: 1250px) {
+        font-size: 36px;
+        letter-spacing: -0.36px;
+      }
+
+      @media (max-width: 1020px) {
+        font-size: 28px;
+        letter-spacing: -0.28px;
+      }
+
+      span {
+        color: var(--green, #00CB62);
+      }
+    }
+  }
+
+  &__btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+    min-width: 0;
+
+    @media (max-width: 1020px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+  }
+}

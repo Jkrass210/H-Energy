@@ -1,0 +1,123 @@
+.box-text {
+  color: var(--black, #141414);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 135%;
+  @media (max-width: 1020px) {
+    font-size: 16px;
+  }
+  > *:not(:last-child) {
+    margin-bottom: 32px;
+    @media (max-width: 1020px) {
+      margin-bottom: 16px;
+    }
+  }
+  h2 {
+    color: var(--black, #141414);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+    @media (max-width: 1020px) {
+      font-size: 24px;
+    }
+  }
+  h3 {
+    color: var(--black, #141414);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    @media (max-width: 1020px) {
+      font-size: 22px;
+    }
+  }
+  h4 {
+    color: var(--black, #141414);
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    @media (max-width: 1020px) {
+      font-size: 20px;
+    }
+  }
+  h5 {
+    color: var(--black, #141414);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    @media (max-width: 1020px) {
+      font-size: 18px;
+    }
+  }
+  h6 {
+    color: var(--black, #141414);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    @media (max-width: 1020px) {
+      font-size: 16px;
+    }
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li {
+      position: relative;
+      &:not(:last-child) {
+        margin-bottom: 24px;
+      }
+      @media (max-width: 1020px) {
+        line-height: 130%;
+        &:not(:last-child) {
+          margin-bottom: 12px;
+        }
+      }
+    }
+  }
+  ul {
+    li {
+      padding-left: 37px;
+      &::before {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 9px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--green, #00cb62);
+      }
+      @media (max-width: 1020px) {
+        padding-left: 36px;
+        &::before {
+          top: 8px;
+          left: 8px;
+        }
+      }
+    }
+  }
+  ol {
+    counter-reset: item;
+    li {
+      padding-left: 27px;
+      counter-increment: item;
+      &::before {
+        content: counter(item) ".";
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      @media (max-width: 1020px) {
+        padding-left: 24px;
+      }
+    }
+  }
+
+}

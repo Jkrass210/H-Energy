@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная</title>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Regular.woff2" crossorigin fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-SemiBold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GolosText-Bold.woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "GolosText";
+      src: url("fonts/GolosText-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+  </style>
+  <link href="css/normalize.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/swiper-bundle.min.css?_v=20261209192852" rel="stylesheet">
+  <link href="css/style.css?_v=20261209192852" rel="stylesheet">
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=93db7d8d-d126-4f79-9f10-621804bddd7f&lang=ru_RU&_v=20261209192852"></script>
+  
+  <script src="js/jquery-3.7.1.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.validate.min.js?_v=20261209192852" defer></script>
+  <script src="js/jquery.inputmask.min.js?_v=20261209192852" defer></script>
+  <script src="js/swiper-bundle.min.js?_v=20261209192852" defer></script>
+  <script src="js/fslightbox.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/imgLazy.js?_v=20261209192852" defer></script>
+  <script type="module" src="js/main.js?_v=20261209192852"></script>
+  <!--<picture><source data-srcset="img/..." srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/..." alt="..." ></picture>разметка для того чтобы картинка загружалась с оптимизацией только когда попадает в облость видимости при загрузке на img добавляется класс .Load при успехе удаляется при ошибке загрузки добаляется класс .load--error-->
+</head>
+
+<body>
+  <header class="header top js-header">
+  <div class="container">
+    <div class="header__line-top">
+      <div class="header__logo">
+        <div class="logo">
+          <a href="/" class="logo__link">
+            <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+          </a>
+        </div>
+      </div>
+
+      <div class="header__contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+        
+        <div class="header__contact-group">
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+              <use href="img/sprite.svg#tg"></use>
+            </svg>
+          </a>
+          <a href="#" target="_blank" class="link-media-top">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#mk"></use>
+            </svg>
+          </a>
+          <button class="btn-search-top btn-reset">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <use href="img/sprite.svg#search"></use>
+            </svg>
+          </button>
+          <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+            <span class="text">Связаться с нами</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header__burger">
+        <button class="btn-reset burger js-burger-btn">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none">
+            <use href="img/sprite.svg#burger"></use>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__line-bottom js-burger-menu">
+
+      <button class="btn-reset btn-close js-close-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <use href="img/sprite.svg#close"></use>
+        </svg>
+      </button>
+      
+      <div class="header__search">
+        <div class="search">
+          <form>
+            <div class="search__wrapper">
+              <label class="input-search">
+                <input type="text" placeholder="Поиск">
+              </label>
+              <button class="btn-reset btn-search" type="submit">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <use href="img/sprite.svg#search"></use>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="custom-scroll js-custom-scroll header__scroll" data-custom-scroll-media="(max-width: 1020px)">
+        <div class="custom-scroll__viewport">
+          <div class="header__menu">
+            <nav class="header__nav">
+              <ul class="list-reset list-menu">
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Продукция</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Продукция 1 фуафуаа фаук фафук ыаыака ыукыук</a>
+                      <a href="#" class="drop-down-1__link">Продукция 2</a>
+                      <a href="#" class="drop-down-1__link">Продукция 3</a>
+                      <a href="#" class="drop-down-1__link">Продукция 4</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Сервис</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">О компании</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">О компании 1</a>
+                      <a href="#" class="drop-down-1__link">О компании 2</a>
+                      <a href="#" class="drop-down-1__link">О компании 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Проекты</a>
+                </li>
+                <li>
+                  <div class="drop-down-1">
+                    <a href="#" class="drop-down-1__main-link">
+                      <span class="text">Карьера</span>
+                      <span class="svg">
+                        <svg width="7" height="4" viewBox="0 0 7 4" fill="none">
+                          <use href="img/sprite.svg#arrowDown"></use>
+                        </svg>
+                      </span>
+                    </a>
+                    <div class="drop-down-1__list">
+                      <a href="#" class="drop-down-1__link">Карьера 1</a>
+                      <a href="#" class="drop-down-1__link">Карьера 2</a>
+                      <a href="#" class="drop-down-1__link">Карьера 3</a>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Новости</a>
+                </li>
+                <li>
+                  <a href="#" class="link-menu">Контакты</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="header__download">
+              <a href="#" download="" class="link-download">
+                <span class="text">Скачать каталог</span>
+                <span class="svg">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <use href="img/sprite.svg#arrowDownWhite"></use>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="custom-scroll__track" aria-hidden="true">
+          <div class="custom-scroll__thumb"></div>
+        </div>
+      </div>
+
+      <div class="header__mobile-contacts">
+        <div class="header__info-group">
+          <div class="box-info phone">
+            <span class="text">Телефон</span>
+            <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+          </div>
+          <div class="box-info mail">
+            <span class="text">Эл. адрес</span>
+            <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+          </div>
+        </div>
+
+        <button class="btn-type-1 btn-reset js-open-modal" data-modal="contact-us" type="button">
+          <span class="text">Связаться с нами</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+  <main class="main">
+    <section class="section hero">
+      <!-- на блок js-banner-video для загруженного своего видео добавляем атрибут data-video-local (data-video-local="video/video.mp4") для видео со стороннего ресурса data-video -->
+      <div class="box-banner-video js-banner-video" >
+        <!-- видео грузится когда блок на экране -->
+        <picture><source data-srcset="img/hero/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/hero/1.jpg" alt="gif" ></picture>
+      </div>
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__main-title">
+            <h1>Производим и поставляем оборудование для&nbsp;<span>электросетевого <br> комплекса</span></h1>
+          </div>
+          <div class="hero__btn-group">
+            <a href="#" class="btn-hero">
+              <span class="text">Презентация </span>
+              <span class="svg">
+                <svg width="9" height="10" viewBox="0 0 9 10" fill="none">
+                  <use href="img/sprite.svg#arrowHero"></use>
+                </svg>
+              </span>
+            </a>
+            <a href="#" class="btn-hero">
+              <span class="text">Каталог</span>
+              <span class="svg">
+                <svg width="9" height="10" viewBox="0 0 9 10" fill="none">
+                  <use href="img/sprite.svg#arrowHero"></use>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section products">
+      <div class="container">
+        <div class="products__content">
+          <div class="section-title">
+            <h2>Оборудование для <span>энергетики</span></h2>
+            <p>Широкий ассортимент высоковольтного оборудования и системы автоматизации, а также сервисное обслуживание.</p>
+          </div>
+          <div class="products__box-list">
+            <ul class="list-products list-reset">
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/1.jpg" alt="Высоковольтные выключатели"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Высоковольтные <br> выключатели</span>
+                        <span class="bottom">От 110 до 500 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/2.jpg" alt="Высоковольтные разъединители"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Высоковольтные <br> разъединители</span>
+                        <span class="bottom">От 110 до 500 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/3.jpg" alt="Измерительные трансформаторы"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Измерительные <br> трансформаторы</span>
+                        <span class="bottom">От 110 до 220 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/4.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/4.jpg" alt="Высоковольтные вводы с RIP-изоляцией"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Высоковольтные вводы <br> с RIP-изоляцией</span>
+                        <span class="bottom">От 35 до 330 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/5.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/5.jpg" alt="Батареи статических конденсаторов"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Батареи статических <br> конденсаторов</span>
+                        <span class="bottom">От 6 до 220 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/6.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/6.jpg" alt="Гибридные ячейки"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Гибридные <br> ячейки</span>
+                        <span class="bottom">110 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/7.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/7.jpg" alt="Фильтрокомпенсирующие устройства"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Фильтрокомпенсирующие <br> устройства</span>
+                        <span class="bottom">От 6 до 220 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article class="card-product">
+                  <a href="/" class="card-product__link">
+                    <span class="card-product__img">
+                      <picture><source data-srcset="img/card-product/8.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-product/8.jpg" alt="Шинные опоры"></picture>
+                    </span>
+                    <span class="card-product__content">
+                      <span class="card-product__title">
+                        <span class="top">Шинные <br> опоры</span>
+                        <span class="bottom">От 110 до 750 кВ</span>
+                      </span>
+                      <span class="card-product__arrow">
+                        <svg width="26" height="10" viewBox="0 0 26 10" fill="none">
+                          <use href="img/sprite.svg#cardArrow"></use>
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              </li>
+            </ul>
+          </div>
+          <div class="products__btn-line">
+            <a href="#" class="link-all">
+              <span class="text">Смотреть все</span>
+              <span class="svg">
+                <svg width="9" height="8" viewBox="0 0 9 8" fill="none">
+                  <use href="img/sprite.svg#arrowAll"></use>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section news">
+      <div class="container">
+        <div class="news__content">
+          <div class="section-title">
+            <h2>Новости</h2>
+          </div>
+          <div class="news__box-swiper">
+            <div class="swiper-type-1 swiper-container load">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <picture><source data-srcset="img/card-news/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-news/1.jpg" alt="Новость"></picture>
+                      </span>
+                      <span class="card-news__content">
+                        <span>Дивизион «НЭК.Высоковольтные решения» обеспечил электроснабжение нового завода в Свердловской области</span>
+                      </span>
+                    </a>
+                  </article>
+                </div>
+                <div class="swiper-slide">
+                  <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <picture><source data-srcset="img/card-news/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость"></picture>
+                      </span>
+                      <span class="card-news__content">
+                        <span>Дивизион «НЭК.Высоковольтные решения» успешно завершил испытания гибридных ячеек для уральского завода</span>
+                      </span>
+                    </a>
+                  </article>
+                </div>
+                <div class="swiper-slide">
+                  <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <picture><source data-srcset="img/card-news/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-news/3.jpg" alt="Новость"></picture>
+                      </span>
+                      <span class="card-news__content">
+                        <span>Группа «НЭК» формирует дивизион высоковольтных решений – «НЭК.ВВР»</span>
+                      </span>
+                    </a>
+                  </article>
+                </div>
+                <div class="swiper-slide">
+                  <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <picture><source data-srcset="img/card-news/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-news/1.jpg" alt="Новость"></picture>
+                      </span>
+                      <span class="card-news__content">
+                        <span>Дивизион «НЭК.Высоковольтные решения» обеспечил электроснабжение нового завода в Свердловской области</span>
+                      </span>
+                    </a>
+                  </article>
+                </div>
+                <div class="swiper-slide">
+                  <article class="card-news">
+                    <a href="#" class="card-news__link">
+                      <time datetime="19 июня 2026" class="card-news__date">19 июня 2026</time>
+                      <span class="card-news__img">
+                        <picture><source data-srcset="img/card-news/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-news/2.jpg" alt="Новость"></picture>
+                      </span>
+                      <span class="card-news__content">
+                        <span>Дивизион «НЭК.Высоковольтные решения»</span>
+                      </span>
+                    </a>
+                  </article>
+                </div>
+              </div>
+              <div class="swiper-btn-line-type-1">
+                <div class="swiper-btn-line-type-1__group">
+                  <button class="btn-swiper-type-1 --prev btn-reset">
+                    <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                      <use href="img/sprite.svg#btnSwipPrev"></use>
+                    </svg>
+                  </button>
+                  <button class="btn-swiper-type-1 --next btn-reset">
+                    <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                      <use href="img/sprite.svg#btnSwipNext"></use>
+                    </svg>
+                  </button>
+                </div>
+                <a href="#" class="link-all-news">
+                  <span class="text">Все новости</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section about">
+      <div class="container">
+        <div class="about__content">
+          <div class="about__top">
+            <div class="section-title">
+              <h2>Производим и поставляем оборудование <br> для <span>электросетевого комплекса</span></h2>
+              <p>Мы интегрируем лучшие технологии в области управления электроэнергией, автоматизации в режиме реального времени, услуг и решений для объектов гражданского и жилищного строительства, центров обработки данных, инфраструктуры и промышленности.</p>
+            </div>
+            <div class="about__link-group">
+              <a href="#" class="link-all">
+                <span class="text">Презентация</span>
+                <span class="svg">
+                  <svg width="9" height="8" viewBox="0 0 9 8" fill="none">
+                    <use href="img/sprite.svg#arrowAll"></use>
+                  </svg>
+                </span>
+              </a>
+              <a href="#" class="link-all">
+                <span class="text">Подробнее</span>
+                <span class="svg">
+                  <svg width="9" height="8" viewBox="0 0 9 8" fill="none">
+                    <use href="img/sprite.svg#arrowAll"></use>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="about__bottom">
+            <ul class="list-counter list-reset js-counter-list">
+              <li>
+                <article class="card-counter js-counter-item">
+                  <div class="card-counter__number js-counter-number">
+                    <span class="hide js-counter-hide">30</span>
+                    <span class="main js-counter-main">0</span>
+                  </div>
+                  <div class="card-counter__text">
+                    Лет на рынке энергетики и электротехники
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card-counter js-counter-item">
+                  <div class="card-counter__number js-counter-number">
+                    <span class="hide js-counter-hide">85</span>
+                    <span class="main js-counter-main">0</span>
+                  </div>
+                  <div class="card-counter__text">
+                    Регионов РФ и стран СНГ, покупателей продукции
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card-counter js-counter-item">
+                  <div class="card-counter__number js-counter-number">
+                    <span class="hide js-counter-hide">17</span>
+                    <span class="main js-counter-main">0</span>
+                  </div>
+                  <div class="card-counter__text">
+                    Тысяч м2 производственных площадей
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="card-counter js-counter-item">
+                  <div class="card-counter__number js-counter-number">
+                    <span class="hide js-counter-hide">37</span>
+                    <span class="main js-counter-main">0</span>
+                  </div>
+                  <div class="card-counter__text">
+                    Тысяч единиц парк установленного оборудования
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section why">
+      <div class="container">
+        <div class="why__content">
+          <div class="section-title">
+            <h2>Почему заказчики выбирают нас?</h2>
+            <p>Предприятие имеет более 30 лет опыта работы на российском рынке и является экспертом в продуктах и системных решениях для электросетевого комплекса. Компания располагает 4 офисами и 3 производственными площадками в Москве, Екатеринбурге, Хотьково и Чебоксарах. В состав компании входят сервисные и тренинговые центры высоковольтного, трансформаторного оборудования, оборудования РЗА и систем связи.</p>
+          </div>
+          <ul class="list-why list-reset">
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/1.svg" alt="Высокий уровень номинальных параметров">
+                </div>
+                <div class="card-why__content">
+                  <p>Высокий уровень номинальных параметров</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/2.svg" alt="Минимальная стоимость жизненного цикла">
+                </div>
+                <div class="card-why__content">
+                  <p>Минимальная стоимость жизненного цикла</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/3.svg" alt="Высокие стандарты качества и безопасности">
+                </div>
+                <div class="card-why__content">
+                  <p>Высокие стандарты качества и безопасности</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card-why">
+                <div class="card-why__icon">
+                  <img class="Load" img-lazy data-src="img/card-why/4.svg" alt="Передовые сервисные центры">
+                </div>
+                <div class="card-why__content">
+                  <p>Передовые сервисные центры</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section mission bg-gray b-r-t-24 p-t-116">
+      <div class="container">
+        <div class="mission__content">
+          <div class="section-title">
+            <h2>Наша миссия</h2>
+            <p>Мы интегрируем лучшие технологии в области управления электроэнергией, автоматизации в режиме реального времени, услуг и решений для объектов гражданского и жилищного строительства, центров обработки данных, инфраструктуры и промышленности.</p>
+          </div>
+          <article class="quotes">
+            <div class="quotes__desc">
+              <p>«Опираясь на десятилетия глобального опыта, технологии и традиции ведущих мировых концернов, наша компания разрабатывает, испытывает, производит и обслуживает оборудование для Российской электроэнергетики»</p>
+            </div>
+            <div class="quotes__author">
+              <div class="quotes__avatar">
+                <picture><source data-srcset="img/quotes/ava.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/quotes/ava.jpg" alt="avatar"></picture>
+              </div>
+              <div class="quotes__author-info">
+                <p>Виталий Половинин</p>
+                <span>Генеральный директор ООО «Эйч Энерджи»</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section partners bg-gray">
+      <div class="container">
+        <div class="partners__content">
+          <div class="section-title">
+            <h2>Наши партнеры</h2>
+          </div>
+
+            <div class="partners__box-swiper">
+              <div class="swiper-type-2 swiper-container load">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <article class="card-partner">
+                      <div class="card-partner__img">
+                        <picture><source data-srcset="img/card-partner/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-partner/1.png" alt="logo"></picture>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="swiper-slide">
+                    <article class="card-partner">
+                      <div class="card-partner__img">
+                        <picture><source data-srcset="img/card-partner/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-partner/2.png" alt="logo"></picture>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="swiper-slide">
+                    <article class="card-partner">
+                      <div class="card-partner__img">
+                        <picture><source data-srcset="img/card-partner/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-partner/3.png" alt="logo"></picture>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="swiper-slide">
+                    <article class="card-partner">
+                      <div class="card-partner__img">
+                        <picture><source data-srcset="img/card-partner/4.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-partner/4.png" alt="logo"></picture>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="swiper-slide">
+                    <article class="card-partner">
+                      <div class="card-partner__img">
+                        <picture><source data-srcset="img/card-partner/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-partner/3.png" alt="logo"></picture>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+                <div class="swiper-btn-line-type-1">
+                  <div class="swiper-btn-line-type-1__group">
+                    <button class="btn-swiper-type-1 --prev btn-reset">
+                      <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                        <use href="img/sprite.svg#btnSwipPrev"></use>
+                      </svg>
+                    </button>
+                    <button class="btn-swiper-type-1 --next btn-reset">
+                      <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                        <use href="img/sprite.svg#btnSwipNext"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="section projects p-t-96 l-t-20">
+      <div class="container">
+        <div class="projects__content">
+          <div class="section-title">
+            <h2>Проекты компании</h2>
+          </div>
+          <div class="projects__swiper-wrappper js-swip-tabs">
+            <div class="projects__line-nav custom-scroll-horizontal js-custom-scroll-horizontal">
+              <div class="custom-scroll-horizontal__viewport">
+                <div class="projects__line-nav-list js-swip-line-nav">
+                  <button class="btn-reset btn-swiper-choice js-swip-choice is-active" param-slide="all" type="button" aria-pressed="true">
+                    <span class="text">Все проекты</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="1" type="button">
+                    <span class="text">Логистика</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="2" type="button">
+                    <span class="text">Передача и распределение энергии</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="5" type="button">
+                    <span class="text">Производство полимеров</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="15" type="button">
+                    <span class="text">Производство полимеров</span>
+                  </button>
+                  <button class="btn-reset btn-swiper-choice js-swip-choice" param-slide="10" type="button">
+                    <span class="text">Угольная промышленность</span>
+                  </button>
+                </div>
+              </div>
+              <div class="custom-scroll-horizontal__track" aria-hidden="true">
+                <div class="custom-scroll-horizontal__thumb"></div>
+              </div>
+            </div>
+            <div class="projects__boxs-swipers js-swip-boxs-swipers">
+              <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Горняк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/2.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="2">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="5">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="15">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="10">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="2">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Горняк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/2.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/2.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="5">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="15">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="10">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide" param-slide="1">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС Логопарк</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/3.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/3.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Логистика</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все новости</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все новости</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все новости</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все новости</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="projects__box-swiper js-swip-box-swiper">
+                <div class="swiper-type-1 swiper-container load">
+                  <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                    <div class="swiper-slide">
+                      <article class="card-project">
+                        <a href="#" class="card-project__link">
+                          <span class="card-project__name">ПС 220 кВ Чапаевская</span>
+                          <span class="card-project__img">
+                            <picture><source data-srcset="img/card-project/1.webp" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" type="image/webp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="  class="Load" img-lazy data-src="img/card-project/1.jpg" alt="Логистика"></picture>
+                          </span>
+                          <span class="card-project__tag-group">
+                            <span>Передача и распределение энергии</span>
+                            <span>2023 год</span>
+                          </span>
+                        </a>
+                      </article>
+                    </div>
+                  </div>
+                  <div class="swiper-btn-line-type-1">
+                    <div class="swiper-btn-line-type-1__group">
+                      <button class="btn-swiper-type-1 --prev btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipPrev"></use>
+                        </svg>
+                      </button>
+                      <button class="btn-swiper-type-1 --next btn-reset">
+                        <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+                          <use href="img/sprite.svg#btnSwipNext"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <a href="#" class="link-all-news">
+                      <span class="text">Все новости</span>
+                    </a>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section feedback">
+      <div class="container">
+        <div class="feedback__content">
+    
+          <article class="card-feedback">
+            <div class="card-feedback__left">
+              <div class="section-title">
+                <h2>Есть вопросы? <br> Задайте их прямо сейчас!</h2>
+                <p>Вы можете позвонить нам по телефону <a href="tel:88005001616">8 800 500 16 16</a> или написать нам на почту <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>. Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.</p>
+              </div>
+            </div>
+            <div class="card-feedback__right">
+              <div class="form-type-1">
+                <form action="#" class="js-form">
+                  <div class="form-type-1__wrapper">
+                    <div class="form-type-1__group-input">
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="input-type-1">
+                        <input class="input-type-1__input required required-mail" type="text" placeholder="Эл. адрес">
+                        <span class="error-message">Это поле не может быть пустым</span>
+                      </label>
+                      <label class="textarea-type-1">
+                        <textarea class="textarea-type-1__text" maxlength="2000" placeholder="Ваш вопрос"></textarea>
+                      </label>
+                    </div>
+                    <div class="form-type-1__group-file">
+                      <div class="input-type-file">
+                        <label class="input-type-file__label">
+                          <input class="js-file js-file-doc js-file-one" type="file" name="files" accept=".doc,.docx,.pdf">
+                          <span class="text">Загрузить файл</span>
+                          <span class="svg">
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                              <use href="img/sprite.svg#arrowFile"></use>
+                            </svg>
+                          </span>
+                        </label>
+                        <p class="input-type-file__desc">Допустимые форматы: doc, docx, pdf <br> Допустимый размер: не более 5 MB</p>
+                      </div>
+                    </div>
+                    <div class="form-type-1__group-bth">
+                      <button class="btn-submit btn-reset" type="submit">
+                        <span class="text">Связаться с нами</span>
+                      </button>
+                    </div>
+                    <div class="form-type-1__group-checkbox">
+                      <label class="checkbox-type-1">
+                        <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                        <span class="checkbox-type-1__icon"></span>
+                        <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                      </label>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>
+    
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__logo">
+          <div class="logo">
+            <a href="/" class="logo__link">
+              <img class="Load" img-lazy data-src="img/logo/logo.svg" alt="logo" >
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__menu">
+          <nav class="footer__nav">
+            <ul class="list-reset list-foot-menu">
+              <li>
+                <a href="#" class="link-foot-menu">Продукция</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Сервис</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">О компании</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Проекты</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Карьера</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Новости</a>
+              </li>
+              <li>
+                <a href="#" class="link-foot-menu">Контакты</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__right">
+        <div class="footer__contacts">
+          <div class="footer__contacts-head">
+            <div class="box-info">
+              <span class="text">Главный офис</span>
+              <span class="desc">117335, г. Москва, Нахимовский проспект, д. 58</span>
+            </div>
+            <a href="#" class="link-map">Показать на карте</a>
+          </div>
+
+          <div class="footer__info-group">
+            <div class="box-info phone">
+              <span class="text">Телефон</span>
+              <a href="tel:88005001616" class="link">8 800 500 16 16</a>
+            </div>
+            <div class="box-info mail">
+              <span class="text">Эл. адрес</span>
+              <a href="mailto:info@nec.vvr.pro" class="link">info@nec.vvr.pro</a>
+            </div>
+          </div>
+
+          <div class="footer__contact-group">
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="19" height="16" viewBox="0 0 19 16" fill="none">
+                <use href="img/sprite.svg#tg"></use>
+              </svg>
+            </a>
+            <a href="#" target="_blank" class="link-media-top">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <use href="img/sprite.svg#mk"></use>
+              </svg>
+            </a>
+            <button class="btn-type-1 btn-reset" type="button">
+              <span class="text">Связаться с нами</span>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-left">
+        <p>© 2026</p>
+        <p>Все права защищены</p>
+        <a href="#" class="link-foot-bottom">Политика в области обработки персональных данных</a>
+      </div>
+      <div class="footer__bottom-right">
+        <a href="https://x2digital.ru/" class="link-x2digital">
+          <img class="Load" img-lazy data-src="img/link-x2digital/x2_digital.svg" alt="x2digital" >
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal contact-us" id="contact-us">
+  <div class="modal__body">
+    <div class="contact-us__window">
+      <button class="contact-us__close modal__close btn-reset js-close-modal" type="button" aria-label="Закрыть">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <use href="img/sprite.svg#closeModal"></use>
+        </svg>
+      </button>
+      <div class="contact-us__top">
+        <div class="contact-us__title">
+          <h2>Связаться с нами</h2>
+        </div>
+        <div class="contact-us__desc">
+          <p>
+            Вы можете позвонить нам по телефону
+            <a href="tel:88005001616">8 800 500 16 16</a>
+            или написать нам на почту
+            <a href="mailto:info@energy-h.ru">info@energy-h.ru</a>.
+            Также Вы можете заполнить форму ниже и мы свяжемся с Вами в ближайшее время.
+          </p>
+        </div>
+      </div>
+      <div class="contact-us__bottom">
+        <div class="form-type-1">
+          <form action="#" class="js-form">
+            <div class="form-type-1__wrapper">
+              <div class="form-type-1__group-input">
+                <label class="input-type-1">
+                  <input class="input-type-1__input required" type="text" maxlength="70" placeholder="Ваше имя">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+                <label class="input-type-1">
+                  <input class="input-type-1__input js-phone-mask required required-phone" type="text" placeholder="Номер телефона">
+                  <span class="error-message">Это поле не может быть пустым</span>
+                </label>
+              </div>
+              <div class="form-type-1__group-bth">
+                <button class="btn-submit btn-reset" type="submit">
+                  <span class="text">Связаться с нами</span>
+                </button>
+              </div>
+              <div class="form-type-1__group-checkbox">
+                <label class="checkbox-type-1">
+                  <input class="checkbox-type-1__input required required-checkbox" type="checkbox" checked>
+                  <span class="checkbox-type-1__icon"></span>
+                  <span class="checkbox-type-1__text">Нажимая кнопку «Связаться с нами», вы даете согласие на <a href="#">обработку персональных данных</a>.</span>
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+.card-contact-info {
+  position: relative;
+  padding: 24px;
+  background-color: var(--white);
+  border-radius: 16px;
+  min-height: 199px;
+  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  @media (max-width: 1250px) {
+    padding: 16px;
+    min-height: 212px;
+  }
+  @media (max-width: 1020px) {
+    padding: 24px;
+    min-height: 145px;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 336px;
+    height: 100%;
+    background-image: url('../img/card-contact-info/top.svg');
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: cover;
+    @media (max-width: 1250px) {
+      background-image: url('../img/card-contact-info/top-1250.svg');
+    }
+    @media (max-width: 1020px) {
+      content: none;
+    }
+  }
+  /* background-image: url('../img/card-contact-info/top.svg');
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: contain; */
+  /* @media (max-width: 1250px) {
+    padding: 16px;
+    min-height: 212px;
+    background-image: url('../img/card-contact-info/top-1250.svg');
+  } */
+  &:last-child {
+    min-height: 218px;
+    @media (max-width: 1250px) {
+      min-height: 190px;
+    }
+    @media (max-width: 1020px) {
+      min-height: 145px;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 325px;
+      height: 100%;
+      background-image: url('../img/card-contact-info/bottom.svg');
+      @media (max-width: 1250px) {
+        width: 285px;
+        background-image: url('../img/card-contact-info/bottom-1250.svg');
+      }
+      @media (max-width: 1020px) {
+        content: none;
+      }
+    }
+  }
+
+  &__top {
+    position: relative;
+    color: var(--green, #00CB62);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 0.32px;
+    @media (max-width: 1250px) {
+      font-size: 28px;
+    }
+    @media (max-width: 1020px) {
+      font-size: 24px;
+    }
+    a {
+      @media (hover: hover) {
+        &:hover, &:focus-visible {
+          color: #1ff385;
+        }
+      }
+    }
+  }
+  &__bottom {
+    position: relative;
+    color: var(--black, #141414);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      @media (max-width: 1250px) {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (max-width: 1020px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}

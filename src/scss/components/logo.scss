@@ -1,0 +1,32 @@
+.logo {
+  &__link {
+    position: relative;
+    display: block;
+
+    &:focus-visible::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px solid var(--green);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+  }
+
+  img {
+    display: block;
+    width: 239px;
+    height: 56px;
+    object-fit: contain;
+
+    @media (max-width: 1250px) {
+      width: 205px;
+      height: 48px;
+    }
+
+    @media (max-width: 1020px) {
+      width: 136px;
+      height: 32px;
+    }
+  }
+}

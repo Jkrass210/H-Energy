@@ -1,0 +1,20 @@
+.section-small-title-line {
+  margin-bottom: 32px;
+  @media (max-width: 1250px) {
+    margin-bottom: 24px;
+  }
+  
+  h2 {
+    color: var(--black, #141414);
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 120%;
+    @media (max-width: 1250px) {
+      font-size: 28px;
+    }
+    @media (max-width: 1250px) {
+      font-size: 24px;
+    }
+  }
+}

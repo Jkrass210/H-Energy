@@ -1,0 +1,36 @@
+.mission {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+
+    @media (max-width: 1250px) {
+      gap: 32px;
+    }
+
+    @media (max-width: 550px) {
+      gap: 24px;
+    }
+  }
+
+  .section-title {
+    margin-bottom: 0;
+
+    h2 {
+      line-height: 1.2;
+    }
+
+    @media (max-width: 1250px) {
+      h2 {
+        line-height: 1.25;
+      }
+    }
+
+    @media (max-width: 550px) {
+      h2 {
+        font-size: 32px;
+        line-height: 1.25;
+      }
+    }
+  }
+}

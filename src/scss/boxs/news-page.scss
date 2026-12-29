@@ -1,0 +1,21 @@
+.news-page {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  &__filter-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  &__filter-group {
+    display: flex;
+    gap: 16px;
+    @media (max-width: 550px) {
+      width: 100%;
+    }
+  }
+}
